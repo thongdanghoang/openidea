@@ -3,9 +3,9 @@ title: "Version control"
 description: "Commit, branch, merge, rebase, stash and review history with the built-in Git integration."
 ---
 
-OpenIDEA has built-in Git support. Git is the only version control system it supports.
+DanoIDEA has built-in Git support. Git is the only version control system it supports.
 
-It reads repository state (status, diffs, blame, log) in-process, and runs the `git` executable for everything that changes the repository, so hooks, credentials, signing and your Git config behave as on the command line. You need Git installed. OpenIDEA finds it through `OPENIDEA_GIT`, then `PATH`, then the usual install locations; set an explicit path in **Settings › Version Control › Git › Path to Git executable** and click **Test** to check it.
+It reads repository state (status, diffs, blame, log) in-process, and runs the `git` executable for everything that changes the repository, so hooks, credentials, signing and your Git config behave as on the command line. You need Git installed. DanoIDEA finds it through `OPENIDEA_GIT`, then `PATH`, then the usual install locations; set an explicit path in **Settings › Version Control › Git › Path to Git executable** and click **Test** to check it.
 
 ## Where to find things
 
@@ -45,7 +45,7 @@ It reads repository state (status, diffs, blame, log) in-process, and runs the `
 - When creating a project, check **Create Git repository** in the New Project dialog.
 - **Git › Create Git Repository…** runs `git init` in a folder you pick (the project root by default) and registers the new repository right away; a repository created in the terminal is picked up the same way.
 
-OpenIDEA finds the repository that contains the project and nested repositories up to four levels deep (skipping folders such as `node_modules`, `target` and `build`). Status, commit, fetch and update cover all of them; branch operations from the branches popup cover all of them too (see [Branches](#branches)); log actions work on the selected repository. Submodules show as nested repositories. Update Project can update detached submodules with their parent repository.
+DanoIDEA finds the repository that contains the project and nested repositories up to four levels deep (skipping folders such as `node_modules`, `target` and `build`). Status, commit, fetch and update cover all of them; branch operations from the branches popup cover all of them too (see [Branches](#branches)); log actions work on the selected repository. Submodules show as nested repositories. Update Project can update detached submodules with their parent repository.
 
 ## Commit changes
 
@@ -74,7 +74,7 @@ Double-click a file (or press `Enter`) to see its diff; **Preview Diff** shows i
 
 ### Partial commits
 
-To commit only part of a file, open its diff from the Commit tool window. Use the **Include in commit** gutter checkbox to include or exclude a whole block. For individual lines, select them in the side-by-side or unified viewer and use **Include Selected Lines in Commit** or **Exclude Selected Lines from Commit** from the context menu. In the unified viewer, drag across deleted and added lines to select both at once. The file's checkbox in the tree shows partial inclusion. OpenIDEA commits the selection through a temporary index, preserving the working file and unrelated staged changes.
+To commit only part of a file, open its diff from the Commit tool window. Use the **Include in commit** gutter checkbox to include or exclude a whole block. For individual lines, select them in the side-by-side or unified viewer and use **Include Selected Lines in Commit** or **Exclude Selected Lines from Commit** from the context menu. In the unified viewer, drag across deleted and added lines to select both at once. The file's checkbox in the tree shows partial inclusion. DanoIDEA commits the selection through a temporary index, preserving the working file and unrelated staged changes.
 
 The diff toolbar also has **Stage Change (git add hunk)** if you prefer the staging area.
 
@@ -96,15 +96,15 @@ The gear button (**Commit Options**) next to **Commit** has:
 
 Create named TODO filters in **Settings › Editor › TODO**. Choose one from **Configure** beside **Check TODO** to check only its patterns. The Commit tool window and TODO tool window save their selections separately for each project. **Review TODOs** opens a tab in the TODO tool window with every finding and a preview of the checked content. Open a finding to jump to its source or diff. If a selected file cannot be checked, the result lists the file and the reason so you can address it before retrying.
 
-In the Commit tool window, choose a run configuration and turn on **Run Tests** to add it to the advanced checks. OpenIDEA saves the selection locally for the project. Tests run against the current working tree, which can include changes outside the commit selection. Choose **Review Run Output** to open the failed run.
+In the Commit tool window, choose a run configuration and turn on **Run Tests** to add it to the advanced checks. DanoIDEA saves the selection locally for the project. Tests run against the current working tree, which can include changes outside the commit selection. Choose **Review Run Output** to open the failed run.
 
 **Run advanced checks after commit** lets a local commit finish before code analysis, TODO checks, and tests run in the background. The Push dialog shows their status for outgoing commits. **Commit and Push** and **Run Commit Checks** wait for the enabled checks to finish.
 
-Before committing, OpenIDEA also warns about committing in detached HEAD or during a rebase, file names that cause problems on other systems, files larger than 50 MB, and CRLF line endings. A warning stops the commit once; click **Commit Anyway** to go ahead.
+Before committing, DanoIDEA also warns about committing in detached HEAD or during a rebase, file names that cause problems on other systems, files larger than 50 MB, and CRLF line endings. A warning stops the commit once; click **Commit Anyway** to go ahead.
 
 ### Sign commits with GPG
 
-Open **Settings › Version Control › Git › Configure GPG Signature** in a trusted project. Choose the repository, enable **Sign commits with GPG**, and select an OpenPGP signing key. OpenIDEA saves the settings to that repository's Git config. Subsequent commits use the repository's configured signer.
+Open **Settings › Version Control › Git › Configure GPG Signature** in a trusted project. Choose the repository, enable **Sign commits with GPG**, and select an OpenPGP signing key. DanoIDEA saves the settings to that repository's Git config. Subsequent commits use the repository's configured signer.
 
 ### Modal commit
 
@@ -117,7 +117,7 @@ The editor gutter marks added, modified and deleted lines compared with HEAD. Cl
 ## Roll back, add and ignore
 
 - **Rollback…** opens **Rollback Changes**: pick the files, optionally **Delete local copies of added files**.
-- **Add to VCS** adds untracked files. When you create or delete files, OpenIDEA asks whether to add or remove them in Git; change this under **Settings › Version Control › Confirmation**.
+- **Add to VCS** adds untracked files. When you create or delete files, DanoIDEA asks whether to add or remove them in Git; change this under **Settings › Version Control › Confirmation**.
 - **Add to .gitignore** writes a rule to the nearest `.gitignore` or to `.git/info/exclude`.
 
 ## Diff viewer
@@ -158,14 +158,14 @@ Select a branch (`→` or `Enter`) for its actions:
 
 If local changes block a checkout, you can choose **Smart Checkout** (stash, check out, unstash), **Force Checkout** or **Don't Checkout**. A deleted branch can be brought back with **Restore** in the notification.
 
-With several repositories, the popup shows branches common to all of them, plus a submenu per repository; an operation on a common branch (Checkout, Checkout and Rebase, Rebase, Merge, Update, Rename, Delete…) runs in every repository, and if it fails in one of them, OpenIDEA offers to roll back the others. When the repositories are on different branches, the popup says **Branches have diverged** and still lists the common branches, so checking one out brings them back in step. Turn off **Execute branch operations on all repositories** in the Git settings to list and act on the selected repository only.
+With several repositories, the popup shows branches common to all of them, plus a submenu per repository; an operation on a common branch (Checkout, Checkout and Rebase, Rebase, Merge, Update, Rename, Delete…) runs in every repository, and if it fails in one of them, DanoIDEA offers to roll back the others. When the repositories are on different branches, the popup says **Branches have diverged** and still lists the common branches, so checking one out brings them back in step. Turn off **Execute branch operations on all repositories** in the Git settings to list and act on the selected repository only.
 
 ## Sync with remotes
 
-- **Fetch** fetches all repositories. OpenIDEA also checks for incoming commits in the background, fetching every repository whose branch has an upstream one after another (after 20 seconds, then every 15 minutes by default); see **Explicitly check for incoming commits on remotes** and **Check for incoming commits every** in the Git settings.
+- **Fetch** fetches all repositories. DanoIDEA also checks for incoming commits in the background, fetching every repository whose branch has an upstream one after another (after 20 seconds, then every 15 minutes by default); see **Explicitly check for incoming commits on remotes** and **Check for incoming commits every** in the Git settings.
 - **Update Project…** (`⌘T` / `Ctrl+T`) pulls all repositories, by merge or by rebase. Uncommitted changes are stashed and restored. The **Update Project** dialog only shows when **Show options before Update** is on.
 - **Pull…** pulls a chosen remote branch into the current branch, with `--rebase`, `--ff-only`, `--no-ff`, `--squash` and other options.
-- **Push…** (`⇧⌘K` / `Ctrl+Shift+K`) lists outgoing commits and their files. Edit the target branch, pick a remote, and choose **Force (with lease)**, **Set upstream** or push tags. Force push is not allowed to protected branches (`master; main` by default). If the push is rejected, OpenIDEA offers to merge or rebase and push again.
+- **Push…** (`⇧⌘K` / `Ctrl+Shift+K`) lists outgoing commits and their files. Edit the target branch, pick a remote, and choose **Force (with lease)**, **Set upstream** or push tags. Force push is not allowed to protected branches (`master; main` by default). If the push is rejected, DanoIDEA offers to merge or rebase and push again.
 - **Manage Remotes…** adds, edits and removes remotes.
 
 HTTPS passwords and SSH passphrases are asked for in a dialog and can be remembered; saved HTTPS credentials are listed under **Settings › Version Control › Git › Passwords**.
@@ -174,7 +174,7 @@ HTTPS passwords and SSH passphrases are asked for in a dialog and can be remembe
 
 **Git › Merge…** and **Git › Rebase…** open dialogs with the common Git options (`--no-ff`, `--ff-only`, `--squash`, `--no-commit`; `--onto`, `--rebase-merges`, `--keep-empty`). While a merge, rebase, cherry-pick or revert is in progress, the title bar shows a widget with **Resolve Conflicts…** and **Continue** / **Abort**, and the Git menu enables **Abort Merge**, **Continue Rebase**, **Skip Commit**, **Abort Rebase** and the cherry-pick and revert equivalents. A merge is concluded by committing.
 
-In **Git › Rebase…**, enable `--interactive` under **Modify options** to edit the replay plan. For a linear plan, select **Reword** to edit the commit message in the details pane before starting the rebase. OpenIDEA applies the edited messages as Git reaches each commit, including when you continue in the IDE after a conflict. Plans with merge instructions open in a text editor.
+In **Git › Rebase…**, enable `--interactive` under **Modify options** to edit the replay plan. For a linear plan, select **Reword** to edit the commit message in the details pane before starting the rebase. DanoIDEA applies the edited messages as Git reaches each commit, including when you continue in the IDE after a conflict. Plans with merge instructions open in a text editor.
 
 When conflicts appear, a notification and the **Conflicts** dialog list the files. For each file choose **Accept Yours**, **Accept Theirs** or **Merge…**.
 
@@ -220,7 +220,7 @@ From the log you can **Edit Commit Message…**, **Fixup…**, **Squash Into…*
 - The tag menu offers **Push to** for each configured remote, including a new remote with no tracking branches. After local deletion, **Restore** recreates the original tag. **Delete on Remote** removes the tag only where it still points to the same commit or annotated tag object.
 - **Git › Reset HEAD…** and **Reset Current Branch to Here…** reset with **Soft**, **Mixed** (default), **Hard** or **Keep**.
 - Use **Git › New Worktree…** or the menu of a branch or tag to create a worktree. **Create and Open** opens it in a separate window.
-- Use **Create .worktreeinclude…** or **Edit .worktreeinclude…** in **New Worktree** to open the selected repository's include file. List one Git ignore pattern per line. The editor banner can add OpenIDEA project settings and run configurations to an existing file. Choose **Return to New Worktree** to save the file and resume with your branch and path selections. When **Copy local files listed in .worktreeinclude** is selected, matching local files are copied and files already in the new checkout are preserved.
+- Use **Create .worktreeinclude…** or **Edit .worktreeinclude…** in **New Worktree** to open the selected repository's include file. List one Git ignore pattern per line. The editor banner can add DanoIDEA project settings and run configurations to an existing file. Choose **Return to New Worktree** to save the file and resume with your branch and path selections. When **Copy local files listed in .worktreeinclude** is selected, matching local files are copied and files already in the new checkout are preserved.
 - Select **Run setup script** and choose an executable script on the project host to initialize the worktree. It runs after configuration is copied and receives the new worktree path as its first argument and working directory. **Skip Setup** stops it and keeps the checkout. A failed or timed-out script also leaves the worktree available.
 - **Git › Worktrees…** opens the **Worktrees** tab. From there you can open, lock, unlock, move or remove a worktree. Select several worktrees of one repository to remove them together, or use **Prune Worktrees…** to clean up Git records for missing directories.
 

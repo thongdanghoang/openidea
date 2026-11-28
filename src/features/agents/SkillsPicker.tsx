@@ -99,7 +99,7 @@ export function SkillsPicker({
       footerNote={
         provider !== normalizeProviderId(provider) && (
           <span>
-            <T>This agent keeps its own / menu: off only stops OpenIDEA offering the skill.</T>
+            <T>This agent keeps its own / menu: off only stops DanoIDEA offering the skill.</T>
           </span>
         )
       }

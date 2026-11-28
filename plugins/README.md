@@ -1,6 +1,6 @@
-# Writing OpenIDEA plugins
+# Writing DanoIDEA plugins
 
-OpenIDEA plugins are sandboxed **WebAssembly components** (wasmtime, component
+DanoIDEA plugins are sandboxed **WebAssembly components** (wasmtime, component
 model, WASI preview 2). A plugin can register commands (they become IDE actions
 you can search for and bind to keys), read project files, edit the focused
 editor, react to workbench events, run background tasks, show notifications
@@ -75,7 +75,7 @@ plugin API and WASI and links against the IDE's: every function it imports
 exists with the same signature, and it exports the plugin world. It prints what the user will be asked to grant.
 
 `link` adds the folder to `links.json` in the IDE's plugins directory
-(`$OPENIDEA_PLUGINS_DIR`, default `<app-data>/ai.l0ng.openidea/plugins`). Linked
+(`$OPENIDEA_PLUGINS_DIR`, default `<app-data>/vn.io.thongdanghoang.danoidea/plugins`). Linked
 plugins are read from the folder itself, so the edit loop is `build` then
 Settings › Plugins › _Reload_. `unlink` and `links` undo and list.
 
@@ -495,7 +495,7 @@ matching SDK. Plugins for 1.17 and earlier keep working. New in 1.18:
 
 ### API 1.17
 
-API 1.17.0 shipped with OpenIDEA 0.1.53. Use `engines.openidea = "^1.17"` and the
+API 1.17.0 shipped with DanoIDEA 0.1.53. Use `engines.openidea = "^1.17"` and the
 matching SDK. Plugins for 1.16 and earlier keep working. New in 1.17:
 
 - [Editor decorations](#editor-and-project-snapshots-api-14):
@@ -509,7 +509,7 @@ matching SDK. Plugins for 1.16 and earlier keep working. New in 1.17:
 
 ### API 1.16
 
-API 1.16.0 shipped with OpenIDEA 0.1.52. Use `engines.openidea = "^1.16"` and the
+API 1.16.0 shipped with DanoIDEA 0.1.52. Use `engines.openidea = "^1.16"` and the
 matching SDK. Plugins for 1.15 and earlier keep working. New in 1.16:
 
 - `Project::vcs_repository_at(path)` returns the mapped worktree owning an existing project file
@@ -657,7 +657,7 @@ matching SDK. Released 1.10 plugins keep working. New in 1.11:
 
 ### API 1.10
 
-API 1.10.0 shipped with OpenIDEA 0.1.47. Use `engines.openidea = "^1.10"` and the
+API 1.10.0 shipped with DanoIDEA 0.1.47. Use `engines.openidea = "^1.10"` and the
 matching SDK. Released 1.9 plugins keep working. New in 1.10:
 
 - `host::open_file_diff(&FileDiff { .. }, file_name)` (`views.open-file-diff`) is
@@ -703,7 +703,7 @@ matching SDK. Released 1.9 plugins keep working. New in 1.10:
 
 ### API 1.9
 
-API 1.9.0 shipped with OpenIDEA 0.1.46. Use `engines.openidea = "^1.9"` and the
+API 1.9.0 shipped with DanoIDEA 0.1.46. Use `engines.openidea = "^1.9"` and the
 matching SDK. Released 1.8 plugins keep working. New in 1.9:
 
 - The `launch-configurations` export (`LaunchConfigurations`, registration
@@ -725,7 +725,7 @@ matching SDK. Released 1.8 plugins keep working. New in 1.9:
 
 ### API 1.8
 
-API 1.8.0 shipped with OpenIDEA 0.1.45. Use `engines.openidea = "^1.8"` and the
+API 1.8.0 shipped with DanoIDEA 0.1.45. Use `engines.openidea = "^1.8"` and the
 matching SDK. Released 1.7 plugins keep working. New in 1.8:
 
 - `problems-changed` (activation `on-event:problems-changed`, event
@@ -743,7 +743,7 @@ matching SDK. Released 1.7 plugins keep working. New in 1.8:
 
 ### API 1.7
 
-API 1.7.0 shipped with OpenIDEA 0.1.44. Use `engines.openidea = "^1.7"` and the
+API 1.7.0 shipped with DanoIDEA 0.1.44. Use `engines.openidea = "^1.7"` and the
 matching SDK. Released 1.6 plugins keep working. New in 1.7:
 
 - `host::open_diff(&ContentDiff { .. }, file_name)` (`views.open-diff`) opens
@@ -754,7 +754,7 @@ matching SDK. Released 1.6 plugins keep working. New in 1.7:
 
 ### API 1.5
 
-API 1.5.0 shipped with OpenIDEA 0.1.41. Use
+API 1.5.0 shipped with DanoIDEA 0.1.41. Use
 `engines.openidea = "^1.5"` and the matching SDK. Released 1.4 plugins keep
 working. New in 1.5:
 
@@ -784,7 +784,7 @@ working. New in 1.5:
 
 ### API 1.4
 
-API 1.4.0 shipped with OpenIDEA 0.1.40. Use
+API 1.4.0 shipped with DanoIDEA 0.1.40. Use
 `engines.openidea = "^1.4"` and the matching SDK. Released 1.3 plugins keep
 working. New in 1.4:
 
@@ -3487,7 +3487,7 @@ the API itself follows _Evolving the plugin API_ below.
 
 ## 10. Evolving the plugin API
 
-Released versions are frozen: 1.0.0 shipped with OpenIDEA 0.1.36, 1.1.0
+Released versions are frozen: 1.0.0 shipped with DanoIDEA 0.1.36, 1.1.0
 with 0.1.37, 1.2.0 with 0.1.38, 1.3.0 with 0.1.39 and 1.4.0 with 0.1.40.
 API 1.5.0 shipped with 0.1.41, 1.6.0 with 0.1.43, 1.7.0 with 0.1.44, 1.8.0 with 0.1.45, 1.9.0 with 0.1.46, 1.10.0 with 0.1.47, 1.13.0 with 0.1.49, 1.16.0 with 0.1.52 and 1.17.0 with 0.1.53; API 1.11.0, 1.12.0, 1.14.0, 1.15.0 and 1.18.0 are in development on `main`. wasmtime decides what stays compatible: it resolves interface names
 by semver (a component importing `openidea:plugin/x@1.0.0` links against a

@@ -25,7 +25,7 @@ use std::sync::{Arc, LazyLock, Weak};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tokio::sync::Mutex;
 
-const APP: &str = "OpenIDEA";
+const APP: &str = "DanoIDEA";
 const LOGIN: &str = "session/v1/login-request";
 const QUERY: &str = "queries/v1/query-request";
 const ABORT: &str = "queries/v1/abort-request";
@@ -297,7 +297,7 @@ impl SnowflakePool {
             .connect_timeout(timeout)
             .pool_max_idle_per_host(4)
             .redirect(reqwest::redirect::Policy::none())
-            .user_agent(concat!("OpenIDEA/", env!("CARGO_PKG_VERSION")));
+            .user_agent(concat!("DanoIDEA/", env!("CARGO_PKG_VERSION")));
         let proxy = ide_core::proxy_settings::proxy();
         let http = ide_http::client::with_proxy(builder, &proxy)
             .build()
@@ -646,7 +646,7 @@ impl SnowflakePool {
         if matches!(first_word(sql).as_str(), "PUT" | "GET") {
             // The server only plans these; the client moves the files, which this driver does not do.
             return Err(IdeError::invalid(format!(
-                "{} copies files between this computer and a stage, which OpenIDEA does not do yet: \
+                "{} copies files between this computer and a stage, which DanoIDEA does not do yet: \
                  run it with the Snowflake CLI (snow sql) or SnowSQL",
                 first_word(sql)
             )));

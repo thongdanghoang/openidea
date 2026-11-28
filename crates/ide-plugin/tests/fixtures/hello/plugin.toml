@@ -2,7 +2,7 @@ id = "hello"
 name = "Hello"
 version = "0.3.0"
 description = "Sample plugin: inserts today's date, counts words in the active file and shows a tool window with a tree."
-authors = ["OpenIDEA contributors"]
+authors = ["DanoIDEA contributors"]
 change-notes = """
 0.3.0 — a Greetings tool window (tree view), an editor context menu entry, a shortcut and a status bar item.
 0.2.0 — plugin API 0.2: edits are versioned, one undo step for every cursor.

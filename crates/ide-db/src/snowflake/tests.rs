@@ -179,7 +179,7 @@ async fn key_pair_login_then_a_statement_on_the_session() {
     assert_eq!(data["AUTHENTICATOR"], "SNOWFLAKE_JWT");
     assert_eq!(data["LOGIN_NAME"], "jane");
     assert_eq!(data["ACCOUNT_NAME"], "127");
-    assert_eq!(data["CLIENT_APP_ID"], "OpenIDEA");
+    assert_eq!(data["CLIENT_APP_ID"], "DanoIDEA");
     assert!(data.get("PASSWORD").is_none());
     assert_eq!(
         data["SESSION_PARAMETERS"],
@@ -661,7 +661,7 @@ async fn browser_sign_in_presents_the_token_and_proof_key_then_reuses_the_id_tok
             stream.read_to_end(&mut reply).await.unwrap();
             let reply = String::from_utf8_lossy(&reply).into_owned();
             assert!(reply.starts_with("HTTP/1.1 200 OK"), "{reply}");
-            assert!(reply.contains("return to OpenIDEA"), "{reply}");
+            assert!(reply.contains("return to DanoIDEA"), "{reply}");
         });
         Ok(())
     }));

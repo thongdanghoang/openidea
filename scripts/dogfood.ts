@@ -86,7 +86,7 @@ export function parseDogfoodArgs(args: readonly string[]): DogfoodCommand {
 /**
  * Tauri config override for local dogfood builds.
  *
- * Keeps `identifier` untouched (`ai.l0ng.openidea` from `src-tauri/tauri.conf.json`) so the
+ * Keeps `identifier` untouched (`vn.io.thongdanghoang.danoidea` from `src-tauri/tauri.conf.json`) so the
  * dogfood app shares configuration, settings, WebView storage, MCP servers, Skills, agent
  * sessions, credentials, plugins and caches with the vanilla release app.
  *
@@ -224,7 +224,7 @@ export function generateDogfoodIcons(
       }
     }
 
-    // Distinct .icns filename avoids macOS LaunchServices icon-cache collisions with OpenIDEA.app.
+    // Distinct .icns filename avoids macOS LaunchServices icon-cache collisions with DanoIDEA.app.
     copyFileSync(join(outputDir, "icon.icns"), join(outputDir, "dogfood.icns"));
     writeFileSync(stampPath, `${stamp}\n`);
   }
@@ -250,8 +250,8 @@ export function buildDogfood(root: string, appName: string) {
 }
 
 const SHARED_DATA_NOTES = [
-  "The dogfood app shares its single instance with OpenIDEA: quit one before opening the other.",
-  "It writes OpenIDEA's settings and data; a setting only newer builds know can make an older OpenIDEA ignore your settings file.",
+  "The dogfood app shares its single instance with DanoIDEA: quit one before opening the other.",
+  "It writes DanoIDEA's settings and data; a setting only newer builds know can make an older DanoIDEA ignore your settings file.",
   "It never updates itself: run 'pnpm dogfood:local' again to pick up new changes.",
 ];
 

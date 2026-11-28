@@ -154,7 +154,7 @@ function WeightRows() {
   );
 }
 
-const SAMPLE = `OpenIDEA is a full-featured IDE
+const SAMPLE = `DanoIDEA is a full-featured IDE
 with a high level of usability and outstanding
 advanced code editing and refactoring support.
 

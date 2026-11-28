@@ -141,7 +141,7 @@ export async function runRust(options: {
       2,
     ),
   );
-  writeFileSync(join(out, "report-rust.md"), "# OpenIDEA performance report\n\nRun in progress; no passing verdict.\n");
+  writeFileSync(join(out, "report-rust.md"), "# DanoIDEA performance report\n\nRun in progress; no passing verdict.\n");
   try {
     packages = selectRustPackages(options.packages);
     budgets = loadBudgets(join(options.root, "perf", "budgets.json"));

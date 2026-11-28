@@ -490,7 +490,7 @@ fn ambient_copilot_env_value(key: &str, cwd: &Path) -> Option<String> {
 ///   (`"Classic PATs are not supported"`) instead of falling back to Keychain / `gh` login.
 /// - When `strip_ambient_tokens` is true, clears unconfigured ambient `GITHUB_TOKEN` / `GH_TOKEN` /
 ///   `COPILOT_GITHUB_TOKEN` so Copilot uses its stored login (`~/.copilot` or `gh auth` keyring),
-///   while preserving any token explicitly configured in OpenIDEA's agent `spec_env`.
+///   while preserving any token explicitly configured in DanoIDEA's agent `spec_env`.
 pub(crate) fn sanitized_copilot_env(
     spec_env: &[(String, String)],
     cwd: &Path,

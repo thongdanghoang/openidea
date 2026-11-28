@@ -1,4 +1,4 @@
-//! `openidea-plugin`: scaffolds, builds, checks and links OpenIDEA plugins.
+//! `openidea-plugin`: scaffolds, builds, checks and links DanoIDEA plugins.
 //!
 //! ```text
 //! openidea-plugin new <dir> [--template command|theme|icon-theme|language] [--id ID] [--name NAME] [--sdk PATH]
@@ -426,7 +426,7 @@ fn plugins_dir() -> Result<PathBuf, String> {
     if let Some(dir) = std::env::var_os("OPENIDEA_PLUGINS_DIR") {
         return Ok(PathBuf::from(dir));
     }
-    ide_host::data_dirs::data_dir("ai.l0ng.openidea")
+    ide_host::data_dirs::data_dir("vn.io.thongdanghoang.danoidea")
         .map(|d| d.join("plugins"))
         .map_err(|error| format!("{error}; set OPENIDEA_PLUGINS_DIR"))
 }
@@ -481,7 +481,7 @@ fn link(dir: &Path, add: bool) -> Result<(), String> {
     std::fs::write(&tmp, json)
         .and_then(|()| std::fs::rename(&tmp, &file))
         .map_err(|e| format!("{}: {e}", file.display()))?;
-    println!("open Settings › Plugins in OpenIDEA to load the change");
+    println!("open Settings › Plugins in DanoIDEA to load the change");
     Ok(())
 }
 

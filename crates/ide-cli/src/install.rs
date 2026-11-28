@@ -36,7 +36,7 @@ pub fn link_dirs(home: Option<&Path>) -> Vec<PathBuf> {
     home.map(|h| h.join(".local/bin")).into_iter().chain([PathBuf::from(SYSTEM_DIR)]).collect()
 }
 
-/// The installed links among `dirs` (any OpenIDEA bundle's launcher).
+/// The installed links among `dirs` (any DanoIDEA bundle's launcher).
 pub fn installed(dirs: &[PathBuf]) -> Vec<PathBuf> {
     dirs.iter().map(|d| d.join(COMMAND)).filter(|l| is_launcher_link(l)).collect()
 }
@@ -52,7 +52,7 @@ pub fn install(launcher: &Path, dir: &Path) -> io::Result<PathBuf> {
     if link.symlink_metadata().is_ok() && !is_launcher_link(&link) {
         return Err(io::Error::new(
             io::ErrorKind::AlreadyExists,
-            format!("{} already exists and is not an OpenIDEA command", link.display()),
+            format!("{} already exists and is not an DanoIDEA command", link.display()),
         ));
     }
     let direct = std::fs::create_dir_all(dir).and_then(|()| {
@@ -116,13 +116,13 @@ fn applescript_escape(s: &str) -> String {
     s.replace('\\', r"\\").replace('"', "\\\"")
 }
 
-const WRAPPER_MARKER: &str = "OpenIDEA command launcher v1";
+const WRAPPER_MARKER: &str = "DanoIDEA command launcher v1";
 
 /// AppImages remount their executable on every launch. Keep the original image path.
 pub fn stable_executable(exe: &Path, appimage: Option<&Path>) -> io::Result<PathBuf> {
     let path = appimage.unwrap_or(exe);
     if !path.is_absolute() || !path.is_file() {
-        return Err(io::Error::new(io::ErrorKind::NotFound, "the OpenIDEA executable must be in a permanent location"));
+        return Err(io::Error::new(io::ErrorKind::NotFound, "the DanoIDEA executable must be in a permanent location"));
     }
     Ok(path.to_path_buf())
 }
@@ -163,7 +163,7 @@ pub fn install_wrapper(exe: &Path, dir: &Path, windows: bool) -> io::Result<Path
         if !is_wrapper(&path, windows) {
             return Err(io::Error::new(
                 io::ErrorKind::AlreadyExists,
-                format!("{} already exists and is not an OpenIDEA command", path.display()),
+                format!("{} already exists and is not an DanoIDEA command", path.display()),
             ));
         }
         std::fs::remove_file(&path)?;
@@ -254,7 +254,7 @@ fn resolves_to(path_var: Option<&OsStr>, command: &Path) -> bool {
 
 fn user_bin() -> io::Result<PathBuf> {
     if cfg!(windows) {
-        dirs::data_local_dir().map(|dir| dir.join("OpenIDEA/bin"))
+        dirs::data_local_dir().map(|dir| dir.join("DanoIDEA/bin"))
     } else {
         dirs::home_dir().map(|dir| dir.join(".local/bin"))
     }
@@ -265,12 +265,12 @@ pub fn install_current() -> io::Result<Installation> {
     let exe = std::env::current_exe()?;
     if cfg!(target_os = "macos") {
         let launcher = bundled_launcher(&exe).ok_or_else(|| {
-            io::Error::new(io::ErrorKind::NotFound, "install the command from the packaged OpenIDEA app")
+            io::Error::new(io::ErrorKind::NotFound, "install the command from the packaged DanoIDEA app")
         })?;
         if translocated(&launcher) {
             return Err(io::Error::new(
                 io::ErrorKind::PermissionDenied,
-                "move OpenIDEA to the Applications folder first",
+                "move DanoIDEA to the Applications folder first",
             ));
         }
         let dir = link_dir(std::env::var_os("PATH").as_deref(), dirs::home_dir().as_deref());
@@ -325,7 +325,7 @@ mod wrapper_tests {
 
     #[test]
     fn path_changes_keep_other_entries_and_do_not_duplicate_the_command_dir() {
-        let dir = r"C:\Users\用户\OpenIDEA\bin";
+        let dir = r"C:\Users\用户\DanoIDEA\bin";
         let initial = r"%USERPROFILE%\tools;C:\other";
         let updated = windows_path(initial, dir, true).unwrap();
         assert_eq!(updated, format!("{dir};{initial}"));
@@ -341,7 +341,7 @@ mod wrapper_tests {
     #[test]
     fn appimage_uses_the_persistent_image_not_the_mounted_binary() {
         let dir = tempfile::tempdir().unwrap();
-        let image = dir.path().join("OpenIDEA.AppImage");
+        let image = dir.path().join("DanoIDEA.AppImage");
         std::fs::write(&image, "image").unwrap();
         assert_eq!(stable_executable(Path::new("/tmp/.mount_App/usr/bin/openidea"), Some(&image)).unwrap(), image);
         assert_eq!(stable_executable(&image, None).unwrap(), image);
@@ -425,7 +425,7 @@ mod tests {
     use super::*;
 
     fn bundle(root: &Path) -> (PathBuf, PathBuf) {
-        let app = root.join("OpenIDEA.app");
+        let app = root.join("DanoIDEA.app");
         let exe = app.join("Contents/MacOS/openidea");
         let launcher = app.join(LAUNCHER);
         std::fs::create_dir_all(exe.parent().unwrap()).unwrap();
@@ -441,7 +441,7 @@ mod tests {
         let (exe, launcher) = bundle(dir.path());
         assert_eq!(bundled_launcher(&exe), Some(launcher));
         assert_eq!(bundled_launcher(&dir.path().join("target/debug/openidea")), None);
-        assert!(translocated(Path::new("/private/var/folders/x/AppTranslocation/ABC/d/OpenIDEA.app")));
+        assert!(translocated(Path::new("/private/var/folders/x/AppTranslocation/ABC/d/DanoIDEA.app")));
     }
 
     #[test]

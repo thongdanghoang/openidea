@@ -132,7 +132,7 @@ async fn initialize_list_and_call_tools() {
     )
     .await;
     assert_eq!(init["result"]["protocolVersion"], "2025-03-26");
-    assert_eq!(init["result"]["serverInfo"]["name"], "OpenIDEA");
+    assert_eq!(init["result"]["serverInfo"]["name"], "DanoIDEA");
     assert!(init["result"]["capabilities"]["tools"].is_object());
     let newer = rpc(&s, "initialize", json!({ "protocolVersion": "2099-01-01" })).await;
     assert_eq!(newer["result"]["protocolVersion"], "2025-06-18");
@@ -220,7 +220,7 @@ async fn folders_that_are_not_open_are_named_in_the_error() {
         post(&s, "/mcp", &[&bearer(&s), &header], &json!({"jsonrpc":"2.0","id":3,"method":"tools/list"})).await;
     assert_eq!(status, 200);
     let reply: Value = serde_json::from_str(&body).unwrap();
-    assert!(reply["error"]["message"].as_str().unwrap().contains("isn't open in OpenIDEA"));
+    assert!(reply["error"]["message"].as_str().unwrap().contains("isn't open in DanoIDEA"));
     let (_, body) = post(&s, "/mcp", &[&bearer(&s)], &json!({"jsonrpc":"2.0","id":3,"method":"tools/list"})).await;
     assert!(serde_json::from_str::<Value>(&body).unwrap()["result"]["tools"].is_array());
 }
@@ -303,7 +303,7 @@ async fn a_folder_that_is_neither_open_nor_served_in_the_background_says_where_t
         let reply = rpc_for(&s, &inventory, method, params).await;
         assert_eq!(reply["error"]["code"], -32001, "{method}: {reply}");
         let message = reply["error"]["message"].as_str().unwrap();
-        assert!(message.contains("isn't open in OpenIDEA and isn't served in the background"), "{message}");
+        assert!(message.contains("isn't open in DanoIDEA and isn't served in the background"), "{message}");
         assert!(message.contains("Settings › Agents › IDE MCP Server"), "{message}");
         assert!(message.contains(inventory.to_str().unwrap()) && message.contains(s.project.to_str().unwrap()));
     }

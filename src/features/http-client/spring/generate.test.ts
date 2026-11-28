@@ -14,14 +14,14 @@ vi.mock("@/platform/ipc", async (importOriginal) => {
     commands: {
       ...m.commands,
       // The backend reports the scratches folder `/`-separated on every OS.
-      fsScratchesDir: async () => "C:/Users/me/AppData/Roaming/ai.l0ng.openidea/scratches",
+      fsScratchesDir: async () => "C:/Users/me/AppData/Roaming/vn.io.thongdanghoang.danoidea/scratches",
       fsCreateFile: async () => null,
       fsReadText: async () => "",
     },
   };
 });
 
-const SCRATCH = "C:/Users/me/AppData/Roaming/ai.l0ng.openidea/scratches/generated-requests.http";
+const SCRATCH = "C:/Users/me/AppData/Roaming/vn.io.thongdanghoang.danoidea/scratches/generated-requests.http";
 
 const JAVA = `package com.example.demo.web;
 

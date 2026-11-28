@@ -2,7 +2,7 @@
   "name": "openidea-fixture-dprint",
   "version": "0.1.0",
   "private": true,
-  "description": "OpenIDEA QA fixture: formatting with the project's dprint",
+  "description": "DanoIDEA QA fixture: formatting with the project's dprint",
   "type": "module",
   "scripts": {
     "start": "node --experimental-strip-types src/index.ts",

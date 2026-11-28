@@ -1,4 +1,4 @@
-# Written by OpenIDEA for test runs; registered by `openidea_test_hook.rb` once Minitest is loaded.
+# Written by DanoIDEA for test runs; registered by `openidea_test_hook.rb` once Minitest is loaded.
 # Nothing in the project is changed.
 #
 # One record per line on stdout, which the IDE strips from the console again:

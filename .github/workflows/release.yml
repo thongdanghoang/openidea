@@ -67,7 +67,7 @@ jobs:
               owner, repo, tag_name: tag, previous_tag_name: previous?.tag_name,
             });
             const { data } = await github.rest.repos.createRelease({
-              owner, repo, tag_name: tag, name: `OpenIDEA ${tag}`,
+              owner, repo, tag_name: tag, name: `DanoIDEA ${tag}`,
               draft: true, prerelease: tag.includes("-"), body: notes.body,
             });
             core.setOutput("id", data.id);
@@ -149,7 +149,7 @@ jobs:
           curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/plugins-index.json" \
             -o "$out/plugins-index.json" || rm -f "$out/plugins-index.json"
           # Downloads point at this release: older versions kept for older IDEs stay where they were published.
-          "$tool" index "$out" --publisher openidea --name OpenIDEA --key "$key" --out "$out/plugins-index.json" \
+          "$tool" index "$out" --publisher openidea --name DanoIDEA --key "$key" --out "$out/plugins-index.json" \
             --download-base "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
           "$tool" merge "$out/plugins-index.json" "$COMMUNITY_PLUGINS_INDEX" --keep openidea ||
             echo "::warning::the community plugins were not refreshed"

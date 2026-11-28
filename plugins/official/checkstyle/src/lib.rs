@@ -1,4 +1,4 @@
-//! Checkstyle for OpenIDEA: runs the `checkstyle` command line on a Java file
+//! Checkstyle for DanoIDEA: runs the `checkstyle` command line on a Java file
 //! when it is saved (as a cancellable task; a newer save cancels the running
 //! check), publishes the problems as diagnostics, and offers quick fixes for
 //! the ones it can fix textually.

@@ -2,7 +2,7 @@
   "name": "openidea-fixture-shop",
   "version": "0.1.0",
   "private": true,
-  "description": "OpenIDEA QA fixture: a tiny shopping cart library",
+  "description": "DanoIDEA QA fixture: a tiny shopping cart library",
   "type": "module",
   "scripts": {
     "start": "node --experimental-strip-types src/index.ts",

@@ -7,7 +7,7 @@
   <groupId>com.example</groupId>
   <artifactId>openidea-fixture-orders</artifactId>
   <version>0.1.0</version>
-  <description>OpenIDEA QA fixture: a tiny order book</description>
+  <description>DanoIDEA QA fixture: a tiny order book</description>
 
   <properties>
     <maven.compiler.release>21</maven.compiler.release>

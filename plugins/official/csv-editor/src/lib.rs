@@ -1,4 +1,4 @@
-//! CSV Editor for OpenIDEA: a custom editor showing `.csv` / `.tsv` files as
+//! CSV Editor for DanoIDEA: a custom editor showing `.csv` / `.tsv` files as
 //! a table. It never keeps its own copy of the data: every render parses the
 //! document, and every edit is a versioned text edit of the document, so the
 //! text view of the same file follows at once and Undo is one history.

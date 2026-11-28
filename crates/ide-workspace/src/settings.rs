@@ -501,9 +501,9 @@ impl SettingsStore {
     pub fn import_bundle(&self, path: &Path) -> IdeResult<(Settings, BTreeMap<String, String>)> {
         let bytes = std::fs::read(path)?;
         let bundle: SettingsBundle = serde_json::from_slice(&bytes)
-            .map_err(|e| IdeError::invalid(format!("not an OpenIDEA settings file: {e}")))?;
+            .map_err(|e| IdeError::invalid(format!("not an DanoIDEA settings file: {e}")))?;
         if bundle.format != BUNDLE_FORMAT || bundle.version > BUNDLE_VERSION {
-            return Err(IdeError::invalid("not an OpenIDEA settings file, or one from a newer version"));
+            return Err(IdeError::invalid("not an DanoIDEA settings file, or one from a newer version"));
         }
         let layer = parse_layer(&bundle.settings).map_err(|e| IdeError::invalid(format!("invalid settings: {e}")))?;
         try_merge(&mut defaults_json(), layer).map_err(|e| IdeError::invalid(format!("invalid settings: {e}")))?;
@@ -516,12 +516,12 @@ impl SettingsStore {
 }
 
 /// A JetBrains IDE's settings folder or exported archive: every
-/// entry name, and the text of the entries OpenIDEA maps (the frontend does the mapping).
+/// entry name, and the text of the entries DanoIDEA maps (the frontend does the mapping).
 #[derive(serde::Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct JetBrainsSettings {
     pub entries: Vec<String>,
-    /// Entry name → text, for the files OpenIDEA reads: `colors/*.icls`, `keymaps/*.xml`,
+    /// Entry name → text, for the files DanoIDEA reads: `colors/*.icls`, `keymaps/*.xml`,
     /// `codestyles/*.xml`, `templates/*.xml` and some of `options/`.
     pub files: BTreeMap<String, String>,
 }

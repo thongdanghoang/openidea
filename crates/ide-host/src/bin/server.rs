@@ -2,7 +2,7 @@
 //!
 //! * `--stdio`: JSON-RPC over stdin/stdout for SSH / remote development clients.
 //! * `--attach <project>`: persistent per-project remote development daemon.
-//! * `--web`: HTTP + WebSocket server exposing the full OpenIDEA web interface on a configurable port.
+//! * `--web`: HTTP + WebSocket server exposing the full DanoIDEA web interface on a configurable port.
 //! * `--mcp-stdio`: MCP stdio bridge.
 //! * `--connect <host> <port>`: TCP relay over stdin/stdout.
 

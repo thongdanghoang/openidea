@@ -1,4 +1,4 @@
-# Contributing to OpenIDEA
+# Contributing to DanoIDEA
 
 These rules apply to everyone, and to any coding agent working on their behalf.
 

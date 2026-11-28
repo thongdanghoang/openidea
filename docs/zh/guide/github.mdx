@@ -3,15 +3,15 @@ title: "GitHub"
 description: "通过 GitHub CLI 审查、创建、签出和合并 GitHub 拉取请求，并克隆自己的仓库。"
 ---
 
-OpenIDEA 通过 [GitHub CLI](https://cli.github.com)（`gh`）对接 GitHub：登录沿用 gh 的登录状态，API 调用都走 `gh api`。OpenIDEA 自己没有账户管理和令牌输入框，也不保存任何凭据。
+DanoIDEA 通过 [GitHub CLI](https://cli.github.com)（`gh`）对接 GitHub：登录沿用 gh 的登录状态，API 调用都走 `gh api`。DanoIDEA 自己没有账户管理和令牌输入框，也不保存任何凭据。
 
 ## 准备工作
 
 <Steps>
   <Step title="安装 gh">
-    安装 GitHub CLI：可以直接点击 OpenIDEA 里的 **安装 GitHub CLI** 按钮（位于 **拉取请求** 工具窗口、**克隆仓库 ›
+    安装 GitHub CLI：可以直接点击 DanoIDEA 里的 **安装 GitHub CLI** 按钮（位于 **拉取请求** 工具窗口、**克隆仓库 ›
     GitHub**、**设置 › 智能体 › GitHub Copilot** 或 **设置 › 语言与框架 › 语言服务器 › 其他工具**），也可以手动安装。
-    OpenIDEA 依次在 `OPENIDEA_GH`（完整路径）、`PATH`（包含 IDE 管理的工具目录），以及 `/opt/homebrew/bin`、
+    DanoIDEA 依次在 `OPENIDEA_GH`（完整路径）、`PATH`（包含 IDE 管理的工具目录），以及 `/opt/homebrew/bin`、
     `/usr/local/bin`、`/usr/bin`、`/snap/bin`（macOS/Linux）或 `C:\Program Files\GitHub CLI\gh.exe`（Windows）中查找。
   </Step>
   <Step title="登录">
@@ -22,7 +22,7 @@ OpenIDEA 通过 [GitHub CLI](https://cli.github.com)（`gh`）对接 GitHub：�
     项目需要有一个指向 `github.com` 的 Git 远程。只有一个 GitHub 远程时自动连接；有多个时，工具窗口会让你选择
     **仓库**，选择按项目记住。之后要切换，可在工具窗口的 `⋮` 菜单中选 **更改仓库或账户…**。
 
-    当 `gh` 中登录了多个 `github.com` 账户时，**自动**模式沿用 `gh` 当前的活动账户，不会在项目环境中设置 `GH_TOKEN`。在 **设置 › 版本控制 › GitHub** 和 **拉取请求** 标题栏中，OpenIDEA 会根据仓库远程提示匹配的账户（**对此项目使用 `<login>`**），也可以手动为项目指定账户（保存在 `.openidea/settings.toml`）。显式选择账户后，OpenIDEA 会将该账户的 `GH_TOKEN` 传递给此项目中启动的进程（终端、智能体、Git、拉取请求和运行配置），而不会改动全局的 `gh auth switch` 状态。
+    当 `gh` 中登录了多个 `github.com` 账户时，**自动**模式沿用 `gh` 当前的活动账户，不会在项目环境中设置 `GH_TOKEN`。在 **设置 › 版本控制 › GitHub** 和 **拉取请求** 标题栏中，DanoIDEA 会根据仓库远程提示匹配的账户（**对此项目使用 `<login>`**），也可以手动为项目指定账户（保存在 `.openidea/settings.toml`）。显式选择账户后，DanoIDEA 会将该账户的 `GH_TOKEN` 传递给此项目中启动的进程（终端、智能体、Git、拉取请求和运行配置），而不会改动全局的 `gh auth switch` 状态。
 
   </Step>
 </Steps>
@@ -81,10 +81,10 @@ OpenIDEA 通过 [GitHub CLI](https://cli.github.com)（`gh`）对接 GitHub：�
 
 ### 在差异视图中评论
 
-拉取请求的差异是合并基础与头提交之间的比较。如果本地缺少拉取请求的引用或基础分支，OpenIDEA 会先获取。
+拉取请求的差异是合并基础与头提交之间的比较。如果本地缺少拉取请求的引用或基础分支，DanoIDEA 会先获取。
 
 - 鼠标悬停在某行上，点击边栏的 **+** 添加评论；拖动可以选中多行。
-- 选择 **开始审查**（评论先挂起，提交审查时一起发出）或 **添加单条评论**。OpenIDEA 会记住你上次的选择。
+- 选择 **开始审查**（评论先挂起，提交审查时一起发出）或 **添加单条评论**。DanoIDEA 会记住你上次的选择。
 - 已有的讨论直接显示在对应行下方。在差异设置的 **显示审查讨论** 中选择 **全部**、**仅未解决**（默认）或 **不显示**。
 - 差异工具栏有 **刷新审查数据**、**提交审查…**、**上一条评论**、**下一条评论**。过了最后一处变更后，按 `F7` 会跳到拉取请求的下一个文件。
 
@@ -125,7 +125,7 @@ OpenIDEA 通过 [GitHub CLI](https://cli.github.com)（`gh`）对接 GitHub：�
 4. 可选：设置 **审阅者:**、**受理人:**、**标签:**。
 5. 点击 **创建拉取请求**，或通过旁边的箭头选择 **创建草稿拉取请求**。
 
-如果头分支只存在于本地，OpenIDEA 会询问远程分支名并先推送。如果这两个分支之间已有拉取请求，会提示你直接打开它。
+如果头分支只存在于本地，DanoIDEA 会询问远程分支名并先推送。如果这两个分支之间已有拉取请求，会提示你直接打开它。
 
 ## 签出拉取请求
 

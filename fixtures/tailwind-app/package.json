@@ -2,7 +2,7 @@
   "name": "openidea-fixture-tailwind",
   "version": "0.1.0",
   "private": true,
-  "description": "OpenIDEA QA fixture: a Tailwind CSS 4 page with React",
+  "description": "DanoIDEA QA fixture: a Tailwind CSS 4 page with React",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -799,7 +799,7 @@ mod tests {
 
     #[test]
     fn windows_shims_name_the_tool_relative_to_themselves() {
-        let tool = Path::new("/Users/张三/AppData/Local/ai.l0ng.openidea/tools/taplo");
+        let tool = Path::new("/Users/张三/AppData/Local/vn.io.thongdanghoang.danoidea/tools/taplo");
         let bin = tool.join("bin");
         assert_eq!(cmd_path(&bin, &tool.join("taplo.exe")), "%~dp0..\\taplo.exe");
         assert_eq!(cmd_path(&bin, &tool.join("gems/bin/solargraph")), "%~dp0..\\gems\\bin\\solargraph");

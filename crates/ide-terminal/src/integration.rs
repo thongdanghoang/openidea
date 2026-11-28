@@ -16,7 +16,7 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-const ZSHENV: &str = r#"# OpenIDEA shell integration (generated)
+const ZSHENV: &str = r#"# DanoIDEA shell integration (generated)
 _openidea_dir=$ZDOTDIR
 ZDOTDIR=${OPENIDEA_USER_ZDOTDIR:-$HOME}
 [[ -f $ZDOTDIR/.zshenv ]] && . $ZDOTDIR/.zshenv
@@ -24,14 +24,14 @@ OPENIDEA_USER_ZDOTDIR=$ZDOTDIR
 ZDOTDIR=$_openidea_dir
 "#;
 
-const ZPROFILE: &str = r#"# OpenIDEA shell integration (generated)
+const ZPROFILE: &str = r#"# DanoIDEA shell integration (generated)
 ZDOTDIR=$OPENIDEA_USER_ZDOTDIR
 [[ -f $ZDOTDIR/.zprofile ]] && . $ZDOTDIR/.zprofile
 OPENIDEA_USER_ZDOTDIR=$ZDOTDIR
 ZDOTDIR=$_openidea_dir
 "#;
 
-const ZSHRC: &str = r#"# OpenIDEA shell integration (generated)
+const ZSHRC: &str = r#"# DanoIDEA shell integration (generated)
 ZDOTDIR=$OPENIDEA_USER_ZDOTDIR
 [[ -f $ZDOTDIR/.zshrc ]] && . $ZDOTDIR/.zshrc
 OPENIDEA_USER_ZDOTDIR=$ZDOTDIR
@@ -43,7 +43,7 @@ precmd_functions=(_openidea_osc7 ${precmd_functions:#_openidea_osc7})
 preexec_functions+=(_openidea_preexec)
 # Startup files that ran before this one (e.g. /etc/zshrc's
 # HISTFILE=${ZDOTDIR:-$HOME}/.zsh_history) resolved HISTFILE against this
-# generated directory, since OpenIDEA starts zsh as a login shell (-l) and the
+# generated directory, since DanoIDEA starts zsh as a login shell (-l) and the
 # restore below used to be gated on non-login. Hand both back to the user: a
 # HISTFILE they configured themselves is never under $_openidea_dir and is kept.
 if [[ $HISTFILE == "$_openidea_dir"/* ]]; then
@@ -53,13 +53,13 @@ ZDOTDIR=${OPENIDEA_USER_ZDOTDIR:-$HOME}
 unset OPENIDEA_USER_ZDOTDIR _openidea_dir
 "#;
 
-const ZLOGIN: &str = r#"# OpenIDEA shell integration (generated)
+const ZLOGIN: &str = r#"# DanoIDEA shell integration (generated)
 ZDOTDIR=${OPENIDEA_USER_ZDOTDIR:-$HOME}
 [[ -f $ZDOTDIR/.zlogin ]] && . $ZDOTDIR/.zlogin
 unset OPENIDEA_USER_ZDOTDIR _openidea_dir
 "#;
 
-const BASHRC: &str = r#"# OpenIDEA shell integration (generated)
+const BASHRC: &str = r#"# DanoIDEA shell integration (generated)
 if [ "${OPENIDEA_LOGIN:-}" = 1 ]; then
   unset OPENIDEA_LOGIN
   [ -f /etc/profile ] && . /etc/profile
@@ -87,7 +87,7 @@ const FISH_INIT: &str = concat!(
     r#"function __openidea_preexec --on-event fish_preexec; printf '\e]133;C\a'; end"#,
 );
 
-const POWERSHELL_INIT: &str = r#"$openideaClearHost = (Get-Command Clear-Host).ScriptBlock; $openideaClearHandler = { & $openideaClearHost @args; [Console]::Write([char]27 + ']133;OpenIDEA;ClearScrollback' + [char]7) }.GetNewClosure(); Set-Item Function:global:Clear-Host -Value $openideaClearHandler"#;
+const POWERSHELL_INIT: &str = r#"$openideaClearHost = (Get-Command Clear-Host).ScriptBlock; $openideaClearHandler = { & $openideaClearHost @args; [Console]::Write([char]27 + ']133;DanoIDEA;ClearScrollback' + [char]7) }.GetNewClosure(); Set-Item Function:global:Clear-Host -Value $openideaClearHandler"#;
 
 /// Directory holding the generated startup files (written on demand). Keyed by the scripts'
 /// content as well as the version, so builds with different scripts (a dev build next to a
@@ -252,7 +252,7 @@ mod tests {
 
     #[test]
     fn zsh_restores_zdotdir_and_histfile_for_login_shells() {
-        // OpenIDEA starts zsh as a login shell (`zsh -l`), so the restore at the
+        // DanoIDEA starts zsh as a login shell (`zsh -l`), so the restore at the
         // end of the generated .zshrc must not be gated on non-login shells,
         // and HISTFILE resolved against the generated directory (e.g. by
         // /etc/zshrc's `HISTFILE=${ZDOTDIR:-$HOME}/.zsh_history`) must be

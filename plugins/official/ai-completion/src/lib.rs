@@ -1,4 +1,4 @@
-//! AI Completion for OpenIDEA: inline suggestions from an OpenAI-compatible
+//! AI Completion for DanoIDEA: inline suggestions from an OpenAI-compatible
 //! `/v1/completions` endpoint (fill-in-the-middle with `prompt` + `suffix`).
 //! The IDE cancels a request as soon as the user types on (the fetch returns
 //! `Cancelled`); the API key is filled in by the IDE (`{{secret:api-key}}`)

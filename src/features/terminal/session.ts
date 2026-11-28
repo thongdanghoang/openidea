@@ -136,7 +136,7 @@ export interface SessionOptions {
 const MOUSE_MODES = new Set([9, 1000, 1001, 1002, 1003, 1005, 1006, 1015, 1016]);
 /** Bracketed paste and the alternate screen: DEC private modes of a program that reads the keyboard itself. */
 const INPUT_MODES = new Set([47, 1047, 1049, 2004]);
-const CLEAR_SCROLLBACK_MARKER = "\x1b]133;OpenIDEA;ClearScrollback\x07";
+const CLEAR_SCROLLBACK_MARKER = "\x1b]133;DanoIDEA;ClearScrollback\x07";
 
 let audio: AudioContext | null = null;
 

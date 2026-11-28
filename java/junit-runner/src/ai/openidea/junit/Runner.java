@@ -7,7 +7,7 @@ import java.io.UnsupportedEncodingException;
 
 /**
  * Runs the tests given as arguments ({@code com.acme.OrderTest} or {@code com.acme.OrderTest#method})
- * and reports each test as the TeamCity service messages OpenIDEA's Gradle test init script prints
+ * and reports each test as the TeamCity service messages DanoIDEA's Gradle test init script prints
  * ({@code gradleTests.gradle}). Exits with 1 when a test failed or none ran.
  *
  * <p>JUnit Platform tests run on the Platform launcher. JUnit 4 (and 3) tests run on JUnit 4's own

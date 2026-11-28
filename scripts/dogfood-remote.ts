@@ -17,7 +17,7 @@ import { isAbsolute, join } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 
-export const APP_IDENTIFIER = "ai.l0ng.openidea";
+export const APP_IDENTIFIER = "vn.io.thongdanghoang.danoidea";
 export const PROBE_MARK = "__OPENIDEA_DOGFOOD_PROBE__";
 export const BIN_MARK = "__OPENIDEA_DOGFOOD_BIN__:";
 export const DOGFOOD_MARKER_FILE = ".dogfood-build-id";
@@ -1042,18 +1042,18 @@ async function handleRunningRemoteServers(
     shouldRestart = false;
   } else if (process.stdin.isTTY && process.stdout.isTTY) {
     shouldRestart = await askYesNo(
-      `Found ${runningPids.length} running openidea-server instance(s) on '${remote.name}' (PID ${pidList}). Stop them now so connected OpenIDEA windows reconnect to build ${buildId}? [y/N] `,
+      `Found ${runningPids.length} running openidea-server instance(s) on '${remote.name}' (PID ${pidList}). Stop them now so connected DanoIDEA windows reconnect to build ${buildId}? [y/N] `,
     );
   }
 
   if (shouldRestart) {
     runSshInteractive(sshArgs, `kill ${runningPids.join(" ")} 2>/dev/null || true`, remote);
     console.log(
-      `Stopped running openidea-server instance(s) (PID ${pidList}) on '${remote.name}'; connected OpenIDEA windows will reconnect to build ${buildId}.`,
+      `Stopped running openidea-server instance(s) (PID ${pidList}) on '${remote.name}'; connected DanoIDEA windows will reconnect to build ${buildId}.`,
     );
   } else {
     console.log(
-      `Note: ${runningPids.length} openidea-server instance(s) still running on '${remote.name}' (PID ${pidList}). Reconnect in OpenIDEA (or re-run with '--restart') to switch active windows to build ${buildId}.`,
+      `Note: ${runningPids.length} openidea-server instance(s) still running on '${remote.name}' (PID ${pidList}). Reconnect in DanoIDEA (or re-run with '--restart') to switch active windows to build ${buildId}.`,
     );
   }
 }

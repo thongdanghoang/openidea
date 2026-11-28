@@ -1,4 +1,4 @@
-//! Model Context Protocol (MCP) server configurations stored in OpenIDEA's own settings
+//! Model Context Protocol (MCP) server configurations stored in DanoIDEA's own settings
 //! (global `settings.toml` and project `.openidea/settings.toml`), passed to ACP agents in
 //! `session/new`, `session/load`, and `session/fork`, plus discovery and one-way import from
 //! external CLI and workspace MCP configuration files.
@@ -14,7 +14,7 @@ use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
-/// Reserved server name for OpenIDEA's built-in IDE MCP server in per-session overrides.
+/// Reserved server name for DanoIDEA's built-in IDE MCP server in per-session overrides.
 pub const BUILTIN_MCP_NAME: &str = "openidea";
 
 const PROBE_TIMEOUT: Duration = Duration::from_secs(12);

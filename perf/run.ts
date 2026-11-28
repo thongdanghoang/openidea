@@ -172,7 +172,7 @@ async function main() {
     );
   };
   progress();
-  writeFileSync(join(OUT, "report.md"), "# OpenIDEA performance report\n\nRun in progress; no passing verdict.\n");
+  writeFileSync(join(OUT, "report.md"), "# DanoIDEA performance report\n\nRun in progress; no passing verdict.\n");
   try {
     baseline = existsSync(baselineFile) ? (JSON.parse(readFileSync(baselineFile, "utf8")) as ScenarioResult[]) : null;
     if (!args["no-build"]) await build();

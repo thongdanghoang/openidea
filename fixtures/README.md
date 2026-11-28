@@ -1,6 +1,6 @@
 # QA fixtures
 
-Small, realistic projects for manual QA and end-to-end tests of OpenIDEA. Each one
+Small, realistic projects for manual QA and end-to-end tests of DanoIDEA. Each one
 has a few source files, passing tests, an **opt-in failing test**, `TODO`/`FIXME`
 comments and at least one **intentional warning**, so every IDE feature has
 something to show.

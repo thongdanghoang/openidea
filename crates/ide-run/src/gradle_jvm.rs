@@ -25,7 +25,7 @@ fn groovy_string(s: &str) -> String {
 pub fn init_script(jvm_args: &[String]) -> String {
     let list = jvm_args.iter().map(|a| groovy_string(a)).collect::<Vec<_>>().join(", ");
     format!(
-        "// Written by OpenIDEA: VM options of the run configuration.\n\
+        "// Written by DanoIDEA: VM options of the run configuration.\n\
          import org.gradle.util.GradleVersion\n\
          // `configureEach` (lazy) is Gradle 4.9+; older ones configure each task as it is added.\n\
          def each = {{ tasks, Closure action -> GradleVersion.current() >= GradleVersion.version('4.9') ? \

@@ -15,8 +15,8 @@ JUnit Platform tests run on the Platform launcher. JUnit 4 and JUnit 3 tests run
 `JUnitCore` (`Junit4Runner`) when the classpath has no JUnit Platform, or one without the Vintage
 engine, so a JUnit 4 project needs nothing beyond its `junit` dependency.
 
-OpenIDEA starts it for the gutter's JUnit tests of Maven modules (Settings › Maven › Run tests
-using: OpenIDEA) as `java -ea -cp <test classpath>:<runner>[:<launcher>] ai.openidea.junit.Runner …`.
+DanoIDEA starts it for the gutter's JUnit tests of Maven modules (Settings › Maven › Run tests
+using: DanoIDEA) as `java -ea -cp <test classpath>:<runner>[:<launcher>] ai.openidea.junit.Runner …`.
 `ide_sdk::java::junit_launcher` picks `junit-platform-launcher` of the engine's version (none for
 JUnit 4 alone), and `ide_build::surefire` reads the module's Surefire configuration for the JVM
 (IDEA's `MavenJUnitPatcher`).

@@ -158,15 +158,15 @@ impl Session<'_> {
         let asked = params.get("protocolVersion").and_then(Value::as_str).unwrap_or(LATEST);
         let version = if SUPPORTED.contains(&asked) { asked } else { LATEST };
         let about = match self.project() {
-            Ok(root) => format!("the project OpenIDEA serves at {}", root.display()),
-            Err(_) => "a project open in OpenIDEA or served in the background".to_owned(),
+            Ok(root) => format!("the project DanoIDEA serves at {}", root.display()),
+            Err(_) => "a project open in DanoIDEA or served in the background".to_owned(),
         };
         json!({
             "protocolVersion": version,
             "capabilities": { "tools": { "listChanged": false } },
-            "serverInfo": { "name": "OpenIDEA", "version": env!("CARGO_PKG_VERSION") },
+            "serverInfo": { "name": "DanoIDEA", "version": env!("CARGO_PKG_VERSION") },
             "instructions": format!(
-                "Built-in OpenIDEA tools for {about}: they see the files as the IDE has them and, \
+                "Built-in DanoIDEA tools for {about}: they see the files as the IDE has them and, \
                  for a project open in a window, its editors. The project's workspace can include other \
                  projects attached to it, which a session's working directory doesn't show. Before the \
                  first project-related operation in a session, call `get_workspace_roots`: its \
@@ -229,7 +229,7 @@ impl Session<'_> {
                 RpcError::new(
                     NOT_OPEN,
                     format!(
-                        "this folder isn't open in OpenIDEA and isn't served in the background \
+                        "this folder isn't open in DanoIDEA and isn't served in the background \
                          (Settings › Agents › IDE MCP Server): {requested}. Open projects: {}",
                         roots.iter().map(|p| p.display().to_string()).collect::<Vec<_>>().join(", ")
                     ),

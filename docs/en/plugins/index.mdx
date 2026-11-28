@@ -1,9 +1,9 @@
 ---
 title: "Overview"
-description: "What OpenIDEA plugins can do, the two kinds of plugin, and the current state of the plugin API."
+description: "What DanoIDEA plugins can do, the two kinds of plugin, and the current state of the plugin API."
 ---
 
-OpenIDEA plugins extend the IDE with commands, editor features, tool windows, themes, icons and languages. A plugin is a folder with a `plugin.toml` manifest. If it has code, the code is a sandboxed WebAssembly component that can only do what the user allowed.
+DanoIDEA plugins extend the IDE with commands, editor features, tool windows, themes, icons and languages. A plugin is a folder with a `plugin.toml` manifest. If it has code, the code is a sandboxed WebAssembly component that can only do what the user allowed.
 
 <Warning>
   The plugin system is a **preview**. **Settings › Plugins** shows a **Preview** badge: the API and the plugins may
@@ -36,7 +36,7 @@ Code plugins are WebAssembly components targeting the `plugin` world in [`wit/`]
 
 |                           |                                                              |
 | ------------------------- | ------------------------------------------------------------ |
-| Latest released API       | **1.6.0**, shipped with OpenIDEA 0.1.43                      |
+| Latest released API       | **1.6.0**, shipped with DanoIDEA 0.1.43                      |
 | In development            | **1.7.0** on the `main` branch, planned for the next release |
 | Format of the WIT package | `openidea:plugin@<version>`                                  |
 

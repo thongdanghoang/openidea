@@ -736,7 +736,7 @@ pub fn load_folders(root: &Path) -> IdeResult<Vec<DbSourceFolder>> {
         toml::from_str(&text).map_err(|e| IdeError::invalid(format!("{}: {e}", path.display())))?;
     if file.version > 1 {
         return Err(IdeError::invalid(format!(
-            "{}: folder format version {} is newer than this OpenIDEA",
+            "{}: folder format version {} is newer than this DanoIDEA",
             path.display(),
             file.version
         )));

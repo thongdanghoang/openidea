@@ -274,7 +274,7 @@ pub fn discover_skills_in(workspaces: &[PathBuf], home: Option<&Path>) -> Vec<Ag
     discover_skills_with_plugins(workspaces, home, &[])
 }
 
-/// [`discover_skills_in`] plus the `<dir>` skill folders contributed by enabled OpenIDEA
+/// [`discover_skills_in`] plus the `<dir>` skill folders contributed by enabled DanoIDEA
 /// plugins (`[[contributes.skills]]`). Workspace and user skills take precedence on a name
 /// clash; a plugin skill is never silently renamed.
 pub fn discover_skills_with_plugins(
@@ -654,7 +654,7 @@ pub struct Delivery {
 /// the CLI discovers natively (its own folders of the working directory and the home) are
 /// not staged again so the CLI does not see duplicates. For Copilot (`copilot --headless`),
 /// config discovery is off by default (enabling it would also auto-load workspace `.mcp.json`
-/// outside OpenIDEA's MCP approvals), so every active `Auto` skill is staged into
+/// outside DanoIDEA's MCP approvals), so every active `Auto` skill is staged into
 /// `skillDirectories`. Skills `off` are never staged; the CLI's native disable (where it has
 /// one) receives their names or paths. An ACP agent gets nothing here: its `/` menu is
 /// filtered instead.
@@ -883,7 +883,7 @@ fn bare_skill_name(name: &str) -> String {
 /// The `/` menu's skills: active user-invocable skills as commands (the agent's own listing
 /// wins on a name clash, including Codex's `$name` spelling). `Off` and `user-invocable: false`
 /// skills are actively stripped from `offered` too, so previously cached or CLI-advertised
-/// entries cannot leak back into OpenIDEA's `/` completion.
+/// entries cannot leak back into DanoIDEA's `/` completion.
 pub fn menu_commands(offered: Vec<AgentCommand>, states: &[AgentSkillState]) -> Vec<AgentCommand> {
     let blocked: HashSet<String> = states
         .iter()
@@ -1084,7 +1084,7 @@ mod tests {
         let repo = tmp.path().join("work/app");
         std::fs::create_dir_all(&repo).unwrap();
         write(&repo.join(".agents/skills/dep/SKILL.md"), "---\nname: dep\ndescription: From the standard root\n---\n");
-        write(&repo.join(".openidea/skills/local/SKILL.md"), "---\nname: local\ndescription: OpenIDEA's own\n---\n");
+        write(&repo.join(".openidea/skills/local/SKILL.md"), "---\nname: local\ndescription: DanoIDEA's own\n---\n");
         write(&repo.join(".claude/skills/claudey/SKILL.md"), "---\nname: claudey\ndescription: Claude's\n---\n");
         write(&repo.join(".github/skills/gh/SKILL.md"), "---\nname: gh\ndescription: Copilot's repo one\n---\n");
         write(

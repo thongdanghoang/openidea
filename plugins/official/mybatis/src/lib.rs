@@ -1,4 +1,4 @@
-//! MyBatis Navigator for OpenIDEA: a mapper interface (`com.acme.UserMapper`)
+//! MyBatis Navigator for DanoIDEA: a mapper interface (`com.acme.UserMapper`)
 //! and the XML with `<mapper namespace="com.acme.UserMapper">` point at each
 //! other: gutter arrows and Go to Definition on the namespace, methods and
 //! statement ids, plus `resultMap` / `extends` / `<include refid>` targets,

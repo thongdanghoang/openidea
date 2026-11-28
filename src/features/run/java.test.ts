@@ -290,7 +290,7 @@ describe("application configurations", () => {
   });
 });
 
-describe("JUnit through OpenIDEA's runner (Maven › Run tests using)", () => {
+describe("JUnit through DanoIDEA's runner (Maven › Run tests using)", () => {
   const rel = "shop/src/test/java/a/OrderTest.java";
   const jupiter = `package a;
 import org.junit.jupiter.api.Test;

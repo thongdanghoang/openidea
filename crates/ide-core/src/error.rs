@@ -46,7 +46,7 @@ pub enum ErrorData {
     JavaBuildProblems {
         problems: Vec<String>,
     },
-    /// A remote backend of another OpenIDEA build still serves the project and refused to retire.
+    /// A remote backend of another DanoIDEA build still serves the project and refused to retire.
     RemoteBackendBusy,
 }
 

@@ -12,20 +12,20 @@ vi.mock("@/platform/ipc", async (importOriginal) => {
 afterEach(() => useRemote.setState({ session: null }));
 
 it("asks the host again once the window attaches to or leaves a remote server", async () => {
-  fsScratchesDir.mockResolvedValue("C:/Users/me/AppData/Roaming/ai.l0ng.openidea/scratches/");
+  fsScratchesDir.mockResolvedValue("C:/Users/me/AppData/Roaming/vn.io.thongdanghoang.danoidea/scratches/");
   const pending = scratchesDir();
   expect(scratchesDir()).toBe(pending);
-  expect(await pending).toBe("C:/Users/me/AppData/Roaming/ai.l0ng.openidea/scratches");
-  expect(await scratchesDir()).toBe("C:/Users/me/AppData/Roaming/ai.l0ng.openidea/scratches");
+  expect(await pending).toBe("C:/Users/me/AppData/Roaming/vn.io.thongdanghoang.danoidea/scratches");
+  expect(await scratchesDir()).toBe("C:/Users/me/AppData/Roaming/vn.io.thongdanghoang.danoidea/scratches");
   expect(fsScratchesDir).toHaveBeenCalledTimes(2);
 
   fsScratchesDir.mockResolvedValue("/home/me/.openidea/data/scratches");
   useRemote.setState({ session: { root: "/home/me/project" } as never });
   expect(await scratchesDir()).toBe("/home/me/.openidea/data/scratches");
 
-  fsScratchesDir.mockResolvedValue("C:/Users/me/AppData/Roaming/ai.l0ng.openidea/scratches");
+  fsScratchesDir.mockResolvedValue("C:/Users/me/AppData/Roaming/vn.io.thongdanghoang.danoidea/scratches");
   useRemote.setState({ session: null });
-  expect(await scratchesDir()).toBe("C:/Users/me/AppData/Roaming/ai.l0ng.openidea/scratches");
+  expect(await scratchesDir()).toBe("C:/Users/me/AppData/Roaming/vn.io.thongdanghoang.danoidea/scratches");
   expect(fsScratchesDir).toHaveBeenCalledTimes(4);
 });
 

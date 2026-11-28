@@ -57,7 +57,7 @@ mod windows {
 
     fn load() -> io::Result<()> {
         let cache = dirs::cache_dir().ok_or_else(|| io::Error::other("no user cache directory"))?;
-        let directory = cache.join("OpenIDEA").join("conpty").join(VERSION).join(RUNTIME.0);
+        let directory = cache.join("DanoIDEA").join("conpty").join(VERSION).join(RUNTIME.0);
         fs::create_dir_all(&directory)?;
         install(&directory.join("LICENSE.txt"), include_bytes!("../resources/conpty/LICENSE"))?;
         install(&directory.join("OpenConsole.exe"), RUNTIME.2)?;

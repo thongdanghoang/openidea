@@ -703,7 +703,7 @@ export const commands = {
 	/**
 	 *  "Clear caches": drops syntax trees and EditorConfig files of the window's
 	 *  project, shrinks the in-memory index and compacts its on-disk cache.
-	 *  Ends a process OpenIDEA started (a row of the memory breakdown) and its
+	 *  Ends a process DanoIDEA started (a row of the memory breakdown) and its
 	 *  children; its owner (language server, run, terminal) sees it exit. Returns
 	 *  false for a process that isn't ours.
 	 */
@@ -848,13 +848,13 @@ export const commands = {
 	 */
 	historyRestore: (path: string, id: string) => typedError<null, IdeError>(__TAURI_INVOKE("history_restore", { path, id })),
 	/**
-	 *  Ends a child process started by this OpenIDEA host (language server, run, terminal,
+	 *  Ends a child process started by this DanoIDEA host (language server, run, terminal,
 	 *  debug adapter or agent) and its descendants; refuses processes outside this host's tree.
 	 */
 	hostEndProcess: (pid: number) => typedError<boolean, IdeError>(__TAURI_INVOKE("host_end_process", { pid })),
 	/**
 	 *  Snapshot of host-wide resource counters (CPU, memory, network, disk) and, when
-	 *  `include_processes` is true, the process breakdown of OpenIDEA and top host processes.
+	 *  `include_processes` is true, the process breakdown of DanoIDEA and top host processes.
 	 */
 	hostMetrics: (includeProcesses: boolean) => typedError<HostMetrics, IdeError>(__TAURI_INVOKE("host_metrics", { includeProcesses })),
 	/**
@@ -903,7 +903,7 @@ export const commands = {
 	/**  Port of java-debug's DAP server inside the jdtls serving `module` (started on demand). */
 	javaDebugServer: (module: string) => typedError<number, IdeError>(__TAURI_INVOKE("java_debug_server", { module })),
 	/**
-	 *  The JVM of OpenIDEA's JUnit runner for the module at `module`, given its resolved test classpath:
+	 *  The JVM of DanoIDEA's JUnit runner for the module at `module`, given its resolved test classpath:
 	 *  the classpath with the runner and `junit-platform-launcher` of the engine's version (unless the
 	 *  classpath has one, or has JUnit 4 alone; from the engine's repository, else downloaded once from
 	 *  Maven Central unless only the configured package registries are allowed), and,
@@ -1985,7 +1985,7 @@ export const commands = {
 	 *  re-reads its effective settings.
 	 */
 	settingsSet: (scope: SettingsScope, key: string, value: string) => typedError<Settings_Serialize, IdeError>(__TAURI_INVOKE("settings_set", { scope, key, value })),
-	/**  When a balloon is shown and OpenIDEA is unfocused, mirror it to the OS. */
+	/**  When a balloon is shown and DanoIDEA is unfocused, mirror it to the OS. */
 	showSystemNotification: (title: string, body: string) => typedError<null, IdeError>(__TAURI_INVOKE("show_system_notification", { title, body })),
 	/**
 	 *  Misspelt words in the comments, string literals and declared names of
@@ -3133,7 +3133,7 @@ export type AgentProvider_Deserialize = {
 	commandReadOnlyReason: AgentCommandReadOnlyReason | null,
 	/**  Whether the command was found (on `PATH`). */
 	installed: boolean,
-	/**  Whether OpenIDEA can run this agent's sign-in flow directly in an embedded terminal. */
+	/**  Whether DanoIDEA can run this agent's sign-in flow directly in an embedded terminal. */
 	canSignIn?: boolean,
 	/**  The built-in command can be owned by a global npm package. */
 	canCheckCliUpdate?: boolean,
@@ -3166,7 +3166,7 @@ export type AgentProvider_Serialize = {
 	commandReadOnlyReason: AgentCommandReadOnlyReason | null,
 	/**  Whether the command was found (on `PATH`). */
 	installed: boolean,
-	/**  Whether OpenIDEA can run this agent's sign-in flow directly in an embedded terminal. */
+	/**  Whether DanoIDEA can run this agent's sign-in flow directly in an embedded terminal. */
 	canSignIn: boolean,
 	/**  The built-in command can be owned by a global npm package. */
 	canCheckCliUpdate: boolean,
@@ -3385,7 +3385,7 @@ export type AgentSkillSource =
 "workspace" | 
 /**  The user's `~/.agents/skills` (what `npx skills add` fills). */
 "user" | 
-/**  Contributed by an enabled OpenIDEA plugin (`[[contributes.skills]]`). */
+/**  Contributed by an enabled DanoIDEA plugin (`[[contributes.skills]]`). */
 "plugin" | 
 /**  The project's `.claude/skills`. */
 "claudeWorkspace" | 
@@ -7205,7 +7205,7 @@ report?: PushReport | null } |
  *  the builds enclosing it (`path: message`, the path relative to the project), nearest first.
  */
 { type: "javaBuildProblems"; problems: string[] } | 
-/**  A remote backend of another OpenIDEA build still serves the project and refused to retire. */
+/**  A remote backend of another DanoIDEA build still serves the project and refused to retire. */
 { type: "remoteBackendBusy" };
 
 export type ErrorKind = "notFound" | "alreadyExists" | "permissionDenied" | "invalidInput" | 
@@ -8202,7 +8202,7 @@ export type GradleProject = {
 export type GradleRunUsing = 
 /**  A `JavaExec` task on the source set's runtime classpath (`gradleRun.gradle`). */
 "gradle" | 
-/**  The Java language server's classpath, launched by OpenIDEA. */
+/**  The Java language server's classpath, launched by DanoIDEA. */
 "ide";
 
 /**  Build Tools › Gradle. */
@@ -8530,13 +8530,13 @@ export type HostMetrics = {
 	diskTotalBytes: number | null,
 	/**  Uptime of the backend process in milliseconds. */
 	uptimeMs: number | null,
-	/**  OpenIDEA backend, language servers, runs, terminals, debug adapters and agents (`includeProcesses = true`). */
+	/**  DanoIDEA backend, language servers, runs, terminals, debug adapters and agents (`includeProcesses = true`). */
 	processes: ProcessMemory[],
-	/**  Highest-usage processes on the host outside OpenIDEA's own process tree (`includeProcesses = true`). */
+	/**  Highest-usage processes on the host outside DanoIDEA's own process tree (`includeProcesses = true`). */
 	externalProcesses: HostProcess[],
 };
 
-/**  One process outside OpenIDEA's own process tree on the host (read-only in the UI). */
+/**  One process outside DanoIDEA's own process tree on the host (read-only in the UI). */
 export type HostProcess = {
 	pid: number,
 	name: string,
@@ -9252,12 +9252,12 @@ export type JdkVendor = {
 
 /**
  *  A JetBrains IDE's settings folder or exported archive: every
- *  entry name, and the text of the entries OpenIDEA maps (the frontend does the mapping).
+ *  entry name, and the text of the entries DanoIDEA maps (the frontend does the mapping).
  */
 export type JetBrainsSettings = {
 	entries: string[],
 	/**
-	 *  Entry name → text, for the files OpenIDEA reads: `colors/*.icls`, `keymaps/*.xml`,
+	 *  Entry name → text, for the files DanoIDEA reads: `colors/*.icls`, `keymaps/*.xml`,
 	 *  `codestyles/*.xml`, `templates/*.xml` and some of `options/`.
 	 */
 	files: { [key in string]: string },
@@ -9314,7 +9314,7 @@ export type JsResponseRule = {
 	body: string,
 };
 
-/**  The test JVM of OpenIDEA's JUnit runner. */
+/**  The test JVM of DanoIDEA's JUnit runner. */
 export type JunitLaunch = {
 	classPaths: string[],
 	/**  Surefire's `argLine`, then its system properties as `-Dkey=value`. */
@@ -10239,7 +10239,7 @@ export type MavenProject = {
  *  and run actions are delegated to Maven.
  */
 export type MavenRunTestsUsing = 
-/**  OpenIDEA's JUnit Platform runner on the language server's test classpath (`java/junit-runner`). */
+/**  DanoIDEA's JUnit Platform runner on the language server's test classpath (`java/junit-runner`). */
 "ide" | 
 /**  Surefire (`mvn test -Dtest=…`). */
 "maven";
@@ -10368,7 +10368,7 @@ export type McpExternalSource = {
 	label: string,
 	/**  Absolute path of the discovered configuration file. */
 	path: IpcPath,
-	/**  Suggested target scope when importing this source into OpenIDEA settings. */
+	/**  Suggested target scope when importing this source into DanoIDEA settings. */
 	suggestedScope: McpScope,
 	/**  Agent provider ID this external CLI reads natively (`Some("copilot")`, `Some("claude")`, `Some("cursor")`, or `None`). */
 	nativeProvider: string | null,
@@ -10416,7 +10416,7 @@ export type McpServer = {
 	headers: McpKeyValue[],
 	/**  Agent provider ids this server is enabled for; empty means enabled for all agents. */
 	agents?: string[],
-	/**  True when this Workspace server was added outside OpenIDEA and has not been approved yet. */
+	/**  True when this Workspace server was added outside DanoIDEA and has not been approved yet. */
 	unapproved?: boolean,
 };
 
@@ -10927,7 +10927,7 @@ export type NotificationLevel = "info" | "warning" | "error";
 export type NotificationSettings = {
 	balloons?: boolean,
 	sound?: boolean,
-	/**  Mirror balloon notifications to the OS when no OpenIDEA window is focused. */
+	/**  Mirror balloon notifications to the OS when no DanoIDEA window is focused. */
 	systemNotifications?: boolean,
 	/**  Terminal command completions (#3712): `off` | `longRunning` | `all`. */
 	terminalCompletion?: string,

@@ -1,4 +1,4 @@
-// OpenIDEA: BootRun is a JavaExec task; mark its forked application JVM with the run token
+// DanoIDEA: BootRun is a JavaExec task; mark its forked application JVM with the run token
 // and, for Debug, give it a dynamic JDWP port instead of Gradle's fixed 5005. The debug
 // property is added by jdwpLaunch.
 import org.gradle.util.GradleVersion

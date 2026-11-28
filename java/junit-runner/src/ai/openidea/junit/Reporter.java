@@ -5,7 +5,7 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 
 /**
- * Prints tests as the TeamCity service messages of OpenIDEA's Gradle test init script
+ * Prints tests as the TeamCity service messages of DanoIDEA's Gradle test init script
  * ({@code gradleTests.gradle}) and counts them for the summary line. Parallel tests report from
  * several threads at once.
  */

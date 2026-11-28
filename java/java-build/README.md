@@ -2,7 +2,7 @@
 
 The IDE's own build of Maven and Gradle modules (`ide_build::jbuild`). The jar holds two parts:
 
-- `ai.openidea.javac.Server` (`src/`): a resident javac. OpenIDEA starts one per JDK (and
+- `ai.openidea.javac.Server` (`src/`): a resident javac. DanoIDEA starts one per JDK (and
   `.mvn/jvm.config`) as `java -cp openidea-java-build.jar ai.openidea.javac.Server` and keeps it
   running between builds. It reads one JSON request per line on stdin and answers on stdout:
 
@@ -23,7 +23,7 @@ The IDE's own build of Maven and Gradle modules (`ide_build::jbuild`). The jar h
   each project's source roots, classpaths, resources and the configuration maven-compiler-plugin's
   mojos get (including the resolved `annotationProcessorPaths`), as JSON.
 
-OpenIDEA runs `mvn process-resources resources:testResources` with the extension when the POMs,
+DanoIDEA runs `mvn process-resources resources:testResources` with the extension when the POMs,
 settings or generator inputs change, then compiles the launch's modules with the server.
 
 Gradle builds get the same model from an init script instead

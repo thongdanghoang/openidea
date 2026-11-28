@@ -1,4 +1,4 @@
-"""matplotlib backend of OpenIDEA's Plots tool window (MPLBACKEND=module://openidea_matplotlib_backend).
+"""matplotlib backend of DanoIDEA's Plots tool window (MPLBACKEND=module://openidea_matplotlib_backend).
 
 plt.show() saves every open figure as a PNG in OPENIDEA_PLOTS_DIR, where the IDE picks it up, and
 closes the figures; Figure.show() saves that figure.

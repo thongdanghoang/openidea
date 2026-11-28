@@ -1,4 +1,4 @@
-//! Sessions the user started outside OpenIDEA (a terminal, another editor, the CLI):
+//! Sessions the user started outside DanoIDEA (a terminal, another editor, the CLI):
 //! scanned so they can be listed and imported as tasks instead of re-explained (#312).
 //!
 //! Only the native providers keep transcripts on disk in a readable form: Claude Code

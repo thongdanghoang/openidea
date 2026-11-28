@@ -280,7 +280,7 @@ async function main() {
     );
   };
   progress();
-  writeFileSync(join(OUT, "report.md"), "# OpenIDEA eval report\n\nRun in progress; no passing verdict.\n");
+  writeFileSync(join(OUT, "report.md"), "# DanoIDEA eval report\n\nRun in progress; no passing verdict.\n");
   try {
     process.env.OPENIDEA_SERVER = await serverBinary();
     if (!args["no-build"]) await buildBundle(ROOT, DIST);
@@ -440,7 +440,7 @@ async function main() {
   writeFileSync(join(OUT, "report.json"), evidenceJson(report));
   const failing = verdicts.filter((v) => v.status === "fail");
   const md = [
-    "# OpenIDEA eval report",
+    "# DanoIDEA eval report",
     "",
     `${meta.date} · \`${meta.commit}\`${meta.dirty ? " (dirty)" : ""} · ${machine.cpu} · ${machine.os} · jdtls ${tools.jdtls ?? "?"} · java ${tools.java ?? "?"}`,
     "",

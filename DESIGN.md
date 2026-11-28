@@ -1,5 +1,5 @@
 ---
-name: OpenIDEA
+name: DanoIDEA
 description: The IDE you know, rebuilt in Rust.
 colors:
   workbench-blue: "#3871e1"
@@ -131,7 +131,7 @@ components:
     height: "24px"
 ---
 
-# Design System: OpenIDEA
+# Design System: DanoIDEA
 
 ## Overview
 

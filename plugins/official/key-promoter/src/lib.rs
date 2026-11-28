@@ -1,4 +1,4 @@
-//! Key Promoter for OpenIDEA: when you run an action with the mouse (menu,
+//! Key Promoter for DanoIDEA: when you run an action with the mouse (menu,
 //! toolbar, context menu) that has a keyboard shortcut, it tells you the
 //! shortcut. Counts persist in storage, so the tips survive restarts and the
 //! instance being reclaimed while you work.

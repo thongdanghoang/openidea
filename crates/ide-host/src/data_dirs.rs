@@ -688,16 +688,16 @@ mod tests {
         let os = Some(PathBuf::from("/os-local"));
         for var in [None, Some(OsString::new())] {
             assert_eq!(
-                resolve_local(var, os.clone(), "ai.l0ng.openidea").unwrap(),
-                Path::new("/os-local/ai.l0ng.openidea")
+                resolve_local(var, os.clone(), "vn.io.thongdanghoang.danoidea").unwrap(),
+                Path::new("/os-local/vn.io.thongdanghoang.danoidea")
             );
         }
         assert!(resolve_local(None, None, "id").is_err());
 
         let tmp = tempfile::tempdir().unwrap();
         let root = tmp.path().join("missing/nested");
-        let dir = resolve_local(Some(root.clone().into()), os.clone(), "ai.l0ng.openidea").unwrap();
-        assert_eq!(dir, root.join("ai.l0ng.openidea"));
+        let dir = resolve_local(Some(root.clone().into()), os.clone(), "vn.io.thongdanghoang.danoidea").unwrap();
+        assert_eq!(dir, root.join("vn.io.thongdanghoang.danoidea"));
         assert!(dir.is_dir());
         assert_eq!(fs::read_dir(&dir).unwrap().count(), 0);
         // Debug worktrees have their own identifiers and stay apart under one root.

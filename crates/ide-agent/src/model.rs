@@ -643,7 +643,7 @@ pub struct AgentProvider {
     pub command_read_only_reason: Option<AgentCommandReadOnlyReason>,
     /// Whether the command was found (on `PATH`).
     pub installed: bool,
-    /// Whether OpenIDEA can run this agent's sign-in flow directly in an embedded terminal.
+    /// Whether DanoIDEA can run this agent's sign-in flow directly in an embedded terminal.
     #[serde(default)]
     pub can_sign_in: bool,
     /// The built-in command can be owned by a global npm package.
@@ -923,7 +923,7 @@ pub struct McpServer {
     /// Agent provider ids this server is enabled for; empty means enabled for all agents.
     #[serde(default)]
     pub agents: Vec<String>,
-    /// True when this Workspace server was added outside OpenIDEA and has not been approved yet.
+    /// True when this Workspace server was added outside DanoIDEA and has not been approved yet.
     #[serde(default)]
     pub unapproved: bool,
 }
@@ -969,7 +969,7 @@ pub enum AgentSkillSource {
     Workspace,
     /// The user's `~/.agents/skills` (what `npx skills add` fills).
     User,
-    /// Contributed by an enabled OpenIDEA plugin (`[[contributes.skills]]`).
+    /// Contributed by an enabled DanoIDEA plugin (`[[contributes.skills]]`).
     Plugin,
     /// The project's `.claude/skills`.
     ClaudeWorkspace,
@@ -990,7 +990,7 @@ pub enum AgentSkillSource {
 }
 
 impl AgentSkillSource {
-    /// Whether skills of this source are only read, never delivered by OpenIDEA: the CLI
+    /// Whether skills of this source are only read, never delivered by DanoIDEA: the CLI
     /// discovers them itself, so "off" holds only where the CLI supports a native disable.
     pub fn discovered(&self) -> bool {
         !matches!(self, Self::Workspace | Self::User | Self::Plugin)
@@ -1066,7 +1066,7 @@ pub struct McpExternalSource {
     pub label: String,
     /// Absolute path of the discovered configuration file.
     pub path: IpcPath,
-    /// Suggested target scope when importing this source into OpenIDEA settings.
+    /// Suggested target scope when importing this source into DanoIDEA settings.
     pub suggested_scope: McpScope,
     /// Agent provider ID this external CLI reads natively (`Some("copilot")`, `Some("claude")`, `Some("cursor")`, or `None`).
     pub native_provider: Option<String>,

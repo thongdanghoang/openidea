@@ -66,7 +66,7 @@ pub(crate) fn validate(sql: &str) -> Result<(), String> {
             .and_then(|statements| statements.iter().find_map(|s| control(&s.text)))
     });
     if let Some(name) = blocked {
-        return Err(format!("{name} is unavailable while OpenIDEA manages the read-only transaction"));
+        return Err(format!("{name} is unavailable while DanoIDEA manages the read-only transaction"));
     }
     Ok(())
 }

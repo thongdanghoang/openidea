@@ -1,4 +1,4 @@
-// OpenIDEA's Java build of a Gradle build (ide_build::jbuild). With -Popenidea.build.output=<dir>,
+// DanoIDEA's Java build of a Gradle build (ide_build::jbuild). With -Popenidea.build.output=<dir>,
 // every Java source set writes its classes and resources to <dir>/[<group>.]<project>/classes|test-classes,
 // so neither the language server nor a terminal `gradle` writes what the IDE runs. The task
 // `openideaBuildModel` (-Popenidea.build.model=<file>) runs what generates sources, processes the

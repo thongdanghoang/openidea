@@ -1,4 +1,4 @@
-//! Git Toolbox for OpenIDEA: background fetch of every open project's
+//! Git Toolbox for DanoIDEA: background fetch of every open project's
 //! repository (on the plugin's `on-schedule`, which also fires after the
 //! instance was reclaimed while idle), and the focused file's branch with
 //! its ahead/behind counts in the status bar.

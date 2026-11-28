@@ -1,4 +1,4 @@
-# Written by OpenIDEA for test runs. Loaded first in every Ruby the run starts
+# Written by DanoIDEA for test runs. Loaded first in every Ruby the run starts
 # (RUBYLIB=<this directory>, RUBYOPT=-ropenidea_test_hook).
 #
 # Registers the test reporter once a test framework is loaded. Minitest 5 would find a plugin on

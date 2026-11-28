@@ -18,20 +18,20 @@ it("publishes signed portable updates for both Windows architectures alongside t
   vi.stubEnv("RELEASE_ID", "42");
   const version = tag.slice(1);
   const bundles = [
-    "OpenIDEA_aarch64.AppImage",
-    "OpenIDEA_arm64.deb",
-    "OpenIDEA.aarch64.rpm",
-    "OpenIDEA_amd64.AppImage",
-    "OpenIDEA_amd64.deb",
-    "OpenIDEA.x86_64.rpm",
-    "OpenIDEA_aarch64.app.tar.gz",
-    "OpenIDEA_x64.app.tar.gz",
-    "OpenIDEA_arm64_en-US.msi",
-    "OpenIDEA_arm64-setup.exe",
-    "OpenIDEA_x64_en-US.msi",
-    "OpenIDEA_x64-setup.exe",
-    `OpenIDEA_${version}_windows_x64_portable.zip`,
-    `OpenIDEA_${version}_windows_arm64_portable.zip`,
+    "DanoIDEA_aarch64.AppImage",
+    "DanoIDEA_arm64.deb",
+    "DanoIDEA.aarch64.rpm",
+    "DanoIDEA_amd64.AppImage",
+    "DanoIDEA_amd64.deb",
+    "DanoIDEA.x86_64.rpm",
+    "DanoIDEA_aarch64.app.tar.gz",
+    "DanoIDEA_x64.app.tar.gz",
+    "DanoIDEA_arm64_en-US.msi",
+    "DanoIDEA_arm64-setup.exe",
+    "DanoIDEA_x64_en-US.msi",
+    "DanoIDEA_x64-setup.exe",
+    `DanoIDEA_${version}_windows_x64_portable.zip`,
+    `DanoIDEA_${version}_windows_arm64_portable.zip`,
   ];
   const assets = bundles.flatMap((name, id) => [
     { name, id: id * 2 },
@@ -62,7 +62,7 @@ it("publishes signed portable updates for both Windows architectures alongside t
     ["x86_64", "x64"],
     ["aarch64", "arm64"],
   ]) {
-    const name = `OpenIDEA_${version}_windows_${filename}_portable.zip`;
+    const name = `DanoIDEA_${version}_windows_${filename}_portable.zip`;
     const sig = assets.find((a) => a.name === `${name}.sig`)!;
     expect(manifest.platforms[`windows-${arch}-portable`]).toEqual({
       signature: `signature-${sig.id}`,

@@ -100,7 +100,7 @@ describe("dogfood local and all", () => {
       identifier: string;
     };
     const override = dogfoodTauriConfig(DEFAULT_DOGFOOD_APP_NAME, ["../target/dogfood-icons/dogfood.icns"]);
-    expect(baseConfig.identifier).toBe("ai.l0ng.openidea");
+    expect(baseConfig.identifier).toBe("vn.io.thongdanghoang.danoidea");
     expect("identifier" in override).toBe(false);
     expect(override).toEqual({
       productName: "openidea_dogfood",
@@ -156,7 +156,7 @@ describe("dogfood local and all", () => {
       const dogfood = readFileSync(join(sourceDir, dogfoodName), "utf8");
       expect(dogfood).not.toContain("#D9582C");
       const recolored = vanilla
-        .replaceAll('aria-label="OpenIDEA"', 'aria-label="OpenIDEA Dogfood"')
+        .replaceAll('aria-label="DanoIDEA"', 'aria-label="DanoIDEA Dogfood"')
         .replaceAll("#EAE7E0", "#E6E7E9")
         .replaceAll("#D9582C", "#787B82")
         .replaceAll("#1B1A1A", "#1B1C1E");

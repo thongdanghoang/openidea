@@ -100,7 +100,7 @@ export interface ResolvedSessionMcp {
  * 1. Built-in IDE MCP server (`openidea`)
  * 2. Project (`workspace` scope — overrides `user` servers with the same name)
  * 3. Global (`user` scope)
- * 4. Agent-native CLI config directories not yet imported into OpenIDEA (`~/.copilot/...`, `~/.claude.json`, etc.)
+ * 4. Agent-native CLI config directories not yet imported into DanoIDEA (`~/.copilot/...`, `~/.claude.json`, etc.)
  */
 export function resolveSessionMcp(
   servers: readonly McpServer[],

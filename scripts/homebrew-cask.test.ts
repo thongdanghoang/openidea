@@ -19,8 +19,8 @@ describe("stableVersion", () => {
 
 describe("dmgName", () => {
   it("names the release's DMG of each arch", () => {
-    expect(dmgName("0.1.51", "arm")).toBe("OpenIDEA_0.1.51_aarch64.dmg");
-    expect(dmgName("0.1.51", "intel")).toBe("OpenIDEA_0.1.51_x64.dmg");
+    expect(dmgName("0.1.51", "arm")).toBe("DanoIDEA_0.1.51_aarch64.dmg");
+    expect(dmgName("0.1.51", "intel")).toBe("DanoIDEA_0.1.51_x64.dmg");
   });
 });
 
@@ -30,15 +30,15 @@ describe("renderCask", () => {
     expect(cask).toContain(`version "0.1.51"`);
     expect(cask).toContain(`sha256 arm:   "${ARM}",\n         intel: "${INTEL}"`);
     expect(cask).toContain(
-      `url "https://github.com/l0ng-ai/openidea/releases/download/v#{version}/OpenIDEA_#{version}_#{arch}.dmg"`,
+      `url "https://github.com/l0ng-ai/openidea/releases/download/v#{version}/DanoIDEA_#{version}_#{arch}.dmg"`,
     );
   });
 
   it("leaves updates to the app and installs the CLI", () => {
     const cask = renderCask("0.1.51", { arm: ARM, intel: INTEL });
     expect(cask).toContain("auto_updates true");
-    expect(cask).toContain(`binary "#{appdir}/OpenIDEA.app/Contents/Resources/bin/openidea"`);
-    expect(cask).toContain(`"~/Library/Application Support/ai.l0ng.openidea"`);
+    expect(cask).toContain(`binary "#{appdir}/DanoIDEA.app/Contents/Resources/bin/openidea"`);
+    expect(cask).toContain(`"~/Library/Application Support/vn.io.thongdanghoang.danoidea"`);
   });
 
   it("refuses a checksum that isn't SHA-256", () => {

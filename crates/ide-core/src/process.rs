@@ -1073,7 +1073,7 @@ mod tests {
                 }
             }
         }
-        let name = format!("Software\\ai.l0ng.openidea.registry-read-test-{}", std::process::id());
+        let name = format!("Software\\vn.io.thongdanghoang.danoidea.registry-read-test-{}", std::process::id());
         let variable = format!("OPENIDEA_TEST_REGVAR_{}", std::process::id());
         let long = "x".repeat(600);
         let mut key: HKEY = std::ptr::null_mut();
@@ -1290,9 +1290,9 @@ mod tests {
     fn variables_left_empty_are_removed() {
         // AppRun prepends to an unset variable, leaving a trailing `:`; hooks set single paths.
         let got = fixes(&[
-            ("APPIMAGE", "/opt/openidea/OpenIDEA.AppImage"),
+            ("APPIMAGE", "/opt/openidea/DanoIDEA.AppImage"),
             ("APPDIR", "/tmp/.mount_x/"),
-            ("ARGV0", "/opt/openidea/OpenIDEA.AppImage"),
+            ("ARGV0", "/opt/openidea/DanoIDEA.AppImage"),
             ("OWD", "/home/me"),
             ("LD_LIBRARY_PATH", "/tmp/.mount_x/usr/lib/:/tmp/.mount_x/lib/:"),
             ("GIO_MODULE_DIR", "/tmp/.mount_x/usr/lib/gio/modules"),

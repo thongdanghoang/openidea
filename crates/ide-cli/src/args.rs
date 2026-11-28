@@ -7,8 +7,8 @@ pub const USAGE: &str = "\
 Usage: openidea [options] [[--line <n>] [--column <n>] path[:line[:column]] ...]
        openidea diff <left> <right>
 
-Opens folders as projects and files in the editor of the running OpenIDEA,
-starting it if needed. Without paths, brings OpenIDEA to the front.
+Opens folders as projects and files in the editor of the running DanoIDEA,
+starting it if needed. Without paths, brings DanoIDEA to the front.
 Lines and columns start at 1; --line and --column apply to the next path.
 
 Options:

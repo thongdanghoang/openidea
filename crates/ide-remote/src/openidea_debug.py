@@ -1,4 +1,4 @@
-"""Debugs a run configuration in a container, for OpenIDEA's Docker and Compose run targets.
+"""Debugs a run configuration in a container, for DanoIDEA's Docker and Compose run targets.
 
     openidea_debug.py PORT PROJECT_FOLDER (SCRIPT | -m MODULE | -c CODE) [ARGS...]
 
@@ -25,7 +25,7 @@ def main():
             import debugpy
         except ImportError:
             sys.exit(
-                "debugpy is not installed in the image. Install OpenIDEA's copy (Settings > Tools) "
+                "debugpy is not installed in the image. Install DanoIDEA's copy (Settings > Tools) "
                 "or add debugpy to the image."
             )
     debugpy.listen(("0.0.0.0", port))

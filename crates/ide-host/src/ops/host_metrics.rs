@@ -19,7 +19,7 @@ pub(crate) struct HostMetricsSampler {
     cpu: CpuSampler,
 }
 
-/// One process outside OpenIDEA's own process tree on the host (read-only in the UI).
+/// One process outside DanoIDEA's own process tree on the host (read-only in the UI).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase")]
 pub struct HostProcess {
@@ -57,9 +57,9 @@ pub struct HostMetrics {
     pub disk_total_bytes: Option<u64>,
     /// Uptime of the backend process in milliseconds.
     pub uptime_ms: f64,
-    /// OpenIDEA backend, language servers, runs, terminals, debug adapters and agents (`includeProcesses = true`).
+    /// DanoIDEA backend, language servers, runs, terminals, debug adapters and agents (`includeProcesses = true`).
     pub processes: Vec<ProcessMemory>,
-    /// Highest-usage processes on the host outside OpenIDEA's own process tree (`includeProcesses = true`).
+    /// Highest-usage processes on the host outside DanoIDEA's own process tree (`includeProcesses = true`).
     pub external_processes: Vec<HostProcess>,
 }
 
@@ -156,7 +156,7 @@ fn resource_share(p: &HostProcess, cores: u32, total_memory: Option<u64>) -> f64
 }
 
 /// Snapshot of host-wide resource counters (CPU, memory, network, disk) and, when
-/// `include_processes` is true, the process breakdown of OpenIDEA and top host processes.
+/// `include_processes` is true, the process breakdown of DanoIDEA and top host processes.
 #[command(trust = always)]
 pub async fn host_metrics(host: &Arc<Host>, window: &str, include_processes: bool) -> IdeResult<HostMetrics> {
     let disk_target = volume_path(host, window);
@@ -223,7 +223,7 @@ pub async fn host_metrics(host: &Arc<Host>, window: &str, include_processes: boo
     .await
 }
 
-/// Ends a child process started by this OpenIDEA host (language server, run, terminal,
+/// Ends a child process started by this DanoIDEA host (language server, run, terminal,
 /// debug adapter or agent) and its descendants; refuses processes outside this host's tree.
 #[command(trust = trusted)]
 pub async fn host_end_process(host: &Arc<Host>, pid: u32) -> IdeResult<bool> {

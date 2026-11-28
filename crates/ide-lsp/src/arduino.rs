@@ -35,7 +35,7 @@ pub(crate) fn configure_client_capabilities(capabilities: &mut Value) {
 pub(crate) fn sanitize_server_capabilities(capabilities: &mut Value) {
     // Arduino Language Server's request dispatcher advertises documentSymbol and
     // workspaceSymbol, but panics with "not implemented" / "unimplemented" when called.
-    // Tree-sitter handles C++ outline/symbols in OpenIDEA without hitting ALS.
+    // Tree-sitter handles C++ outline/symbols in DanoIDEA without hitting ALS.
     if let Some(obj) = capabilities.as_object_mut() {
         obj.remove("documentSymbolProvider");
         obj.remove("workspaceSymbolProvider");

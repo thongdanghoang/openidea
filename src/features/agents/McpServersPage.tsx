@@ -640,7 +640,7 @@ export function McpServersPage({ backend = defaultMcpBackend }: { backend?: McpB
               </span>
             </div>
             <span className={styles.hint}>
-              <T>OpenIDEA's code intelligence, diagnostics, refactorings and run configurations.</T>
+              <T>DanoIDEA's code intelligence, diagnostics, refactorings and run configurations.</T>
             </span>
           </div>
           <Button size="small" onClick={() => void executeAction("file.settings", IDE_MCP_SETTINGS_PAGE)}>
@@ -687,7 +687,7 @@ export function McpServersPage({ backend = defaultMcpBackend }: { backend?: McpB
 
                 {!isCollapsed && scope === "workspace" && (
                   <p className={styles.sectionNote}>
-                    <T>Servers added to the settings file outside OpenIDEA stay off until turned on here.</T>
+                    <T>Servers added to the settings file outside DanoIDEA stay off until turned on here.</T>
                   </p>
                 )}
 

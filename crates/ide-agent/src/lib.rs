@@ -66,7 +66,7 @@ pub fn login_launch_without_project(
         .find(|p| p.id == id)
         .ok_or_else(|| IdeError::not_found(format!("unknown agent '{id}'")))?;
     spec.login_launch(cwd, None)
-        .ok_or_else(|| IdeError::unavailable(format!("{} cannot be signed in directly from OpenIDEA", spec.name)))
+        .ok_or_else(|| IdeError::unavailable(format!("{} cannot be signed in directly from DanoIDEA", spec.name)))
 }
 
 /// Queries Copilot's default CLI sign-in status alongside authenticated `gh` accounts.
@@ -204,7 +204,7 @@ pub struct SkillsPolicy {
     pub workspace_trusted: bool,
     /// All workspace folders (the project root plus any multi-repo workspace members).
     pub workspace_roots: Vec<PathBuf>,
-    /// Validated `<dir>` folders contributed by live OpenIDEA plugins (`[[contributes.skills]]`).
+    /// Validated `<dir>` folders contributed by live DanoIDEA plugins (`[[contributes.skills]]`).
     pub plugin_dirs: Vec<PathBuf>,
 }
 
@@ -1067,7 +1067,7 @@ impl AgentManager {
             .ok_or_else(|| IdeError::not_found(format!("unknown agent '{id}'")))?;
         let terminal_args = self.shared.terminal_auth_args.read().get(id).cloned();
         let launch = spec.login_launch(&self.shared.paths.project_root, terminal_args.as_deref()).ok_or_else(|| {
-            IdeError::unavailable(format!("{} cannot be signed in directly from OpenIDEA", spec.name))
+            IdeError::unavailable(format!("{} cannot be signed in directly from DanoIDEA", spec.name))
         })?;
         self.shared.paths.catalogs.clear_failed_cooldown(&self.shared, id);
         Ok(launch)
@@ -5222,7 +5222,7 @@ fn with_details(message: String, data: Option<&Value>) -> String {
 }
 
 pub(crate) fn client_info() -> Value {
-    json!({ "name": "OpenIDEA", "version": env!("CARGO_PKG_VERSION") })
+    json!({ "name": "DanoIDEA", "version": env!("CARGO_PKG_VERSION") })
 }
 
 /// What the agent said it can do, and whether it takes embedded files.
@@ -5239,7 +5239,7 @@ fn shown_background(tasks: &[Value], known: &[AgentBackgroundTask]) -> Vec<Agent
         .collect()
 }
 
-/// The method that adds a message to the running turn: OpenIDEA's own, or the
+/// The method that adds a message to the running turn: DanoIDEA's own, or the
 /// `_session/steering` extension an agent advertises in the response's top-level `_meta`
 /// (OMP).
 fn steer_method(init: &acp::Negotiated) -> Option<&'static str> {
@@ -5499,8 +5499,8 @@ mod replay_tests;
 #[cfg(test)]
 mod tests;
 
-/// The name agents know the built-in server by (its tools are `mcp__OpenIDEA__…` in Claude Code).
-const BUILTIN_SERVER: &str = "OpenIDEA";
+/// The name agents know the built-in server by (its tools are `mcp__DanoIDEA__…` in Claude Code).
+const BUILTIN_SERVER: &str = "DanoIDEA";
 
 fn stdio_mcp_servers(executable: Option<&std::path::Path>, supported: bool, root: &std::path::Path) -> Vec<Value> {
     let Some(executable) = executable.filter(|_| supported) else { return Vec::new() };

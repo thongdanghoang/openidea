@@ -56,7 +56,7 @@ impl State {
             .set_credentials(&self.user, &self.password)
             .set_connect_string(&self.connect)
             .map_err(|e| oracle_err(&e))?
-            .set_driver_name("OpenIDEA")
+            .set_driver_name("DanoIDEA")
             // Bound connection establishment; the pool's timeout applies too.
             .set_transport_connect_timeout(Some(self.timeout));
         Ok(if let Some(n) = self.statement_cache { config.set_stmtcachesize(n) } else { config })
@@ -121,7 +121,7 @@ pub(crate) fn oracle_err(e: &oracledb::Error) -> IdeError {
             oracledb::ErrorKind::ServerVersionNotSupported => {
                 return IdeError::new(
                     ErrorKind::Unavailable,
-                    "This Oracle Database is older than 12c. OpenIDEA connects to Oracle Database 12c and later; \
+                    "This Oracle Database is older than 12c. DanoIDEA connects to Oracle Database 12c and later; \
                      11g and earlier are not supported.",
                 );
             }
@@ -672,7 +672,7 @@ mod tests {
         .unwrap();
         let config = state.config().unwrap();
         assert_eq!(config.user(), Some("scott"));
-        assert_eq!(config.driver_name(), "OpenIDEA");
+        assert_eq!(config.driver_name(), "DanoIDEA");
         assert_eq!(config.stmtcachesize(), 4);
     }
 

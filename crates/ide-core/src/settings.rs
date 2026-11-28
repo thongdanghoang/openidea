@@ -754,7 +754,7 @@ impl Default for DateFormatSettings {
 pub struct NotificationSettings {
     pub balloons: bool,
     pub sound: bool,
-    /// Mirror balloon notifications to the OS when no OpenIDEA window is focused.
+    /// Mirror balloon notifications to the OS when no DanoIDEA window is focused.
     #[serde(default = "default_true")]
     pub system_notifications: bool,
     /// Terminal command completions (#3712): `off` | `longRunning` | `all`.
@@ -1669,7 +1669,7 @@ pub enum GradleRunUsing {
     /// A `JavaExec` task on the source set's runtime classpath (`gradleRun.gradle`).
     #[default]
     Gradle,
-    /// The Java language server's classpath, launched by OpenIDEA.
+    /// The Java language server's classpath, launched by DanoIDEA.
     Ide,
 }
 
@@ -1730,7 +1730,7 @@ pub struct MavenSettings {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase")]
 pub enum MavenRunTestsUsing {
-    /// OpenIDEA's JUnit Platform runner on the language server's test classpath (`java/junit-runner`).
+    /// DanoIDEA's JUnit Platform runner on the language server's test classpath (`java/junit-runner`).
     #[default]
     Ide,
     /// Surefire (`mvn test -Dtest=…`).

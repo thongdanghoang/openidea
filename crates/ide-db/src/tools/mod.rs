@@ -314,7 +314,7 @@ pub fn connection(tool: DbTool, executable: &Path, source: &DataSource) -> (Vec<
     args.push("--no-password".into());
 
     let mut env = vec![
-        ("PGAPPNAME".to_owned(), format!("OpenIDEA {}", tool.program())),
+        ("PGAPPNAME".to_owned(), format!("DanoIDEA {}", tool.program())),
         (
             "PGSSLMODE".to_owned(),
             match source.ssl {

@@ -66,7 +66,7 @@ const initialSkills: AgentSkillState[] = [
   {
     skill: {
       name: "verify",
-      description: "Build, launch and drive OpenIDEA through the Tauri MCP bridge",
+      description: "Build, launch and drive DanoIDEA through the Tauri MCP bridge",
       hint: "[flow]",
       path: "/dev/openidea/.agents/skills/verify",
       source: "workspace",
@@ -118,7 +118,7 @@ const initialSkills: AgentSkillState[] = [
       name: "release-notes",
       description: "Draft concise release notes from merged commits and pull requests",
       hint: "[tag]",
-      path: "/Users/dev/Library/Application Support/ai.l0ng.openidea/plugins/acme.release-tools/1.0.0/skills/release-notes",
+      path: "/Users/dev/Library/Application Support/vn.io.thongdanghoang.danoidea/plugins/acme.release-tools/1.0.0/skills/release-notes",
       source: "plugin",
       alsoIn: [],
       userInvocable: true,

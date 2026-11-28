@@ -641,7 +641,7 @@ pub async fn plugin_set_secret(
     blocking(move || host.set_secret(&plugin_id, &name, value.as_deref())).await
 }
 
-/// Plugin secrets in the login keychain (service `ai.l0ng.openidea.plugin.<id>`).
+/// Plugin secrets in the login keychain (service `vn.io.thongdanghoang.danoidea.plugin.<id>`).
 #[cfg(target_os = "macos")]
 struct KeychainSecrets;
 
@@ -669,7 +669,7 @@ impl ide_host::plugins::SecretStore for KeychainSecrets {
 #[cfg(target_os = "macos")]
 impl KeychainSecrets {
     fn service(plugin: &str) -> String {
-        format!("ai.l0ng.openidea.plugin.{plugin}")
+        format!("vn.io.thongdanghoang.danoidea.plugin.{plugin}")
     }
 }
 

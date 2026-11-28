@@ -947,7 +947,7 @@ pub async fn java_build_workspace(
     result
 }
 
-/// The JVM of OpenIDEA's JUnit runner for the module at `module`, given its resolved test classpath:
+/// The JVM of DanoIDEA's JUnit runner for the module at `module`, given its resolved test classpath:
 /// the classpath with the runner and `junit-platform-launcher` of the engine's version (unless the
 /// classpath has one, or has JUnit 4 alone; from the engine's repository, else downloaded once from
 /// Maven Central unless only the configured package registries are allowed), and,
@@ -993,7 +993,7 @@ pub async fn java_junit_runner(
     .map_err(|e| IdeError::internal(e.to_string()))?
 }
 
-/// The test JVM of OpenIDEA's JUnit runner.
+/// The test JVM of DanoIDEA's JUnit runner.
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct JunitLaunch {

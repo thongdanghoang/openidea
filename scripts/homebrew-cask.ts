@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const GITHUB_REPO = "l0ng-ai/openidea";
-const IDENTIFIER = "ai.l0ng.openidea";
+const IDENTIFIER = "vn.io.thongdanghoang.danoidea";
 
 /** The DMG of each Homebrew arch, as the release names it. */
 export const DMG_ARCH = { arm: "aarch64", intel: "x64" } as const;
@@ -28,7 +28,7 @@ export function stableVersion(tag: string): string | null {
 }
 
 export function dmgName(version: string, arch: keyof typeof DMG_ARCH): string {
-  return `OpenIDEA_${version}_${DMG_ARCH[arch]}.dmg`;
+  return `DanoIDEA_${version}_${DMG_ARCH[arch]}.dmg`;
 }
 
 export function renderCask(version: string, sha256: Checksums): string {
@@ -42,8 +42,8 @@ export function renderCask(version: string, sha256: Checksums): string {
   sha256 arm:   "${sha256.arm}",
          intel: "${sha256.intel}"
 
-  url "https://github.com/${GITHUB_REPO}/releases/download/v#{version}/OpenIDEA_#{version}_#{arch}.dmg"
-  name "OpenIDEA"
+  url "https://github.com/${GITHUB_REPO}/releases/download/v#{version}/DanoIDEA_#{version}_#{arch}.dmg"
+  name "DanoIDEA"
   desc "IDE inspired by IntelliJ IDEA, rebuilt in Rust"
   homepage "https://openidea.sh/"
 
@@ -55,8 +55,8 @@ export function renderCask(version: string, sha256: Checksums): string {
   auto_updates true
   depends_on :macos
 
-  app "OpenIDEA.app"
-  binary "#{appdir}/OpenIDEA.app/Contents/Resources/bin/openidea"
+  app "DanoIDEA.app"
+  binary "#{appdir}/DanoIDEA.app/Contents/Resources/bin/openidea"
 
   zap trash: [
     "~/Library/Application Support/${IDENTIFIER}",
@@ -94,7 +94,7 @@ async function main() {
   const cask = renderCask(version, { arm: await sum("arm"), intel: await sum("intel") });
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, cask);
-  console.log(`wrote ${out} for OpenIDEA ${version}`);
+  console.log(`wrote ${out} for DanoIDEA ${version}`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

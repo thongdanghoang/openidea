@@ -146,8 +146,8 @@ mod tests {
         assert_eq!(endpoint_url_at(ip("100.92.72.95"), 80, Path::new("/p")), "http://100.92.72.95:80/mcp?project=/p");
         assert_eq!(endpoint_url_at(ip("fd7a::1"), 80, Path::new("/p")), "http://[fd7a::1]:80/mcp?project=/p");
         assert_eq!(
-            stdio_command(Path::new("/Applications/OpenIDEA.app/Contents/MacOS/openidea"), Path::new("/p")),
-            ["/Applications/OpenIDEA.app/Contents/MacOS/openidea", "--mcp-stdio", "--project", "/p"]
+            stdio_command(Path::new("/Applications/DanoIDEA.app/Contents/MacOS/openidea"), Path::new("/p")),
+            ["/Applications/DanoIDEA.app/Contents/MacOS/openidea", "--mcp-stdio", "--project", "/p"]
         );
     }
 

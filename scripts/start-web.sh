@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Standalone launcher for running OpenIDEA in browser web server mode.
+# Standalone launcher for running DanoIDEA in browser web server mode.
 # Designed to work directly from a repository checkout or inside a container /
 # remote workspace environment with zero required arguments.
 #
@@ -103,5 +103,5 @@ elif [[ "${OPENIDEA_WEB_NO_AUTH:-}" == "1" || "${OPENIDEA_WEB_NO_AUTH:-}" == "tr
   ARGS+=(--no-auth)
 fi
 
-echo "Starting OpenIDEA Web Server on ${HOST}:${PORT} (workspace: ${WORKSPACE_DIR}, home: ${OPENIDEA_SERVER_HOME})" >&2
+echo "Starting DanoIDEA Web Server on ${HOST}:${PORT} (workspace: ${WORKSPACE_DIR}, home: ${OPENIDEA_SERVER_HOME})" >&2
 exec "${BIN}" "${ARGS[@]}" "$@"

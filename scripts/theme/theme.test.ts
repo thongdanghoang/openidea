@@ -80,7 +80,7 @@ describe("theme plugin template", () => {
 });
 
 describe("IntelliJ theme import", () => {
-  it("imports Python docstring tags and the OpenIDEA keyword extension", () => {
+  it("imports Python docstring tags and the DanoIDEA keyword extension", () => {
     const scheme = convertIcls(`<scheme><attributes>
       <option name="PY.DOC_COMMENT_TAG"><value><option name="FOREGROUND" value="123456"/></value></option>
       <option name="OPENIDEA_pyDocstringKeyword"><value><option name="FOREGROUND" value="654321"/></value></option>

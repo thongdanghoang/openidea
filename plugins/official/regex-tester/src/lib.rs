@@ -1,4 +1,4 @@
-//! Regex Tester for OpenIDEA: a tool window whose page (an `html` body) sends
+//! Regex Tester for DanoIDEA: a tool window whose page (an `html` body) sends
 //! the pattern, flags, text and replacement as you type; the plugin matches
 //! them with Rust's `regex` (linear time, so no pattern can hang it) and posts
 //! the matches back, in UTF-16 offsets the page can highlight. *Use Selection*

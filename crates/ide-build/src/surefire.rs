@@ -1,4 +1,4 @@
-//! A Maven module's Surefire configuration, for test runs OpenIDEA starts itself instead of
+//! A Maven module's Surefire configuration, for test runs DanoIDEA starts itself instead of
 //! Surefire (IDEA's `MavenJUnitPatcher`): what the forked test JVM would get from the POM.
 //!
 //! Read from the effective POM the last sync cached (Maven merged parents, profiles and

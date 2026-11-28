@@ -1400,7 +1400,7 @@ function MarketDetails({
       {!entry.compatible && (
         <p className={clsx(styles.notice, styles.detailsNotice)} role="note">
           <Icon name="info" size={14} />
-          <span>{tx`Needs plugin API ${entry.engine}. Update OpenIDEA to install it.`}</span>
+          <span>{tx`Needs plugin API ${entry.engine}. Update DanoIDEA to install it.`}</span>
         </p>
       )}
       {example && (

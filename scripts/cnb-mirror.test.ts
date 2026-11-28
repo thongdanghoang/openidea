@@ -9,15 +9,15 @@ describe("mirrorManifest", () => {
     notes: "",
     pub_date: "2026-11-06T00:00:00Z",
     platforms: {
-      "darwin-aarch64": { signature: "sig-mac", url: `${gh}/OpenIDEA_aarch64.app.tar.gz` },
-      "windows-x86_64-nsis": { signature: "sig-win", url: `${gh}/OpenIDEA_0.1.38_x64-setup.exe` },
+      "darwin-aarch64": { signature: "sig-mac", url: `${gh}/DanoIDEA_aarch64.app.tar.gz` },
+      "windows-x86_64-nsis": { signature: "sig-win", url: `${gh}/DanoIDEA_0.1.38_x64-setup.exe` },
       "windows-x86_64-portable": {
         signature: "sig-portable",
-        url: `${gh}/OpenIDEA_0.1.38_windows_x64_portable.zip`,
+        url: `${gh}/DanoIDEA_0.1.38_windows_x64_portable.zip`,
       },
       "windows-aarch64-portable": {
         signature: "sig-portable-arm",
-        url: `${gh}/OpenIDEA_0.1.38_windows_arm64_portable.zip`,
+        url: `${gh}/DanoIDEA_0.1.38_windows_arm64_portable.zip`,
       },
     },
   };
@@ -27,15 +27,15 @@ describe("mirrorManifest", () => {
     expect(mirrorManifest(manifest, "v0.1.38")).toEqual({
       ...manifest,
       platforms: {
-        "darwin-aarch64": { signature: "sig-mac", url: `${cnb}/OpenIDEA_aarch64.app.tar.gz` },
-        "windows-x86_64-nsis": { signature: "sig-win", url: `${cnb}/OpenIDEA_0.1.38_x64-setup.exe` },
+        "darwin-aarch64": { signature: "sig-mac", url: `${cnb}/DanoIDEA_aarch64.app.tar.gz` },
+        "windows-x86_64-nsis": { signature: "sig-win", url: `${cnb}/DanoIDEA_0.1.38_x64-setup.exe` },
         "windows-x86_64-portable": {
           signature: "sig-portable",
-          url: `${cnb}/OpenIDEA_0.1.38_windows_x64_portable.zip`,
+          url: `${cnb}/DanoIDEA_0.1.38_windows_x64_portable.zip`,
         },
         "windows-aarch64-portable": {
           signature: "sig-portable-arm",
-          url: `${cnb}/OpenIDEA_0.1.38_windows_arm64_portable.zip`,
+          url: `${cnb}/DanoIDEA_0.1.38_windows_arm64_portable.zip`,
         },
       },
     });
