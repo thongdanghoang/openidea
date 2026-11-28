@@ -1,4 +1,4 @@
-//! License Header for DanoIDEA: a copyright and SPDX license header at the top
+//! License Header for OpenIDEA: a copyright and SPDX license header at the top
 //! of source files, in the file's own comment syntax.
 //!
 //! - A file without one is reported (an info diagnostic on its first line)

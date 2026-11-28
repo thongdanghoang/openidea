@@ -1,4 +1,4 @@
-//! SDK for DanoIDEA plugins written in Rust (plugin API 1.0).
+//! SDK for OpenIDEA plugins written in Rust (plugin API 1.0).
 //!
 //! ```ignore
 //! use openidea_plugin::{Error, Invocation, Plugin, register_plugin};

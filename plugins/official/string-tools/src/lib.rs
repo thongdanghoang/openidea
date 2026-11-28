@@ -1,4 +1,4 @@
-//! String Tools for DanoIDEA: text transformations on every selection of the
+//! String Tools for OpenIDEA: text transformations on every selection of the
 //! focused editor, applied as one undoable change. An empty selection
 //! (a cursor) works on the word under it; line commands on whole lines.
 

@@ -1,4 +1,4 @@
-//! Sample DanoIDEA plugin, written with the `openidea-plugin` SDK.
+//! Sample OpenIDEA plugin, written with the `openidea-plugin` SDK.
 //! Build with `openidea-plugin build crates/ide-plugin/tests/fixtures/hello` (see plugins/README.md).
 
 use openidea_plugin::details::{Details, Pane, ProcessLog, Tab};

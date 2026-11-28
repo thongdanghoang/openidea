@@ -1,4 +1,4 @@
-//! Solidity for DanoIDEA: highlighting, structure view and folding from a
+//! Solidity for OpenIDEA: highlighting, structure view and folding from a
 //! small hand-written lexer (the IDE has no Solidity grammar), exported as the
 //! plugin's `syntax-provider`. Detection and the language server come from
 //! `languages/solidity.toml`.

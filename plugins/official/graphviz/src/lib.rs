@@ -1,4 +1,4 @@
-//! Graphviz for DanoIDEA: `.dot` / `.gv` files open in the text editor with a
+//! Graphviz for OpenIDEA: `.dot` / `.gv` files open in the text editor with a
 //! live preview beside them. The preview is a web page (`web-src/`: viz.js,
 //! Graphviz compiled to WebAssembly) that renders the document as it changes;
 //! what Graphviz reports it sends here, and the plugin publishes it as the

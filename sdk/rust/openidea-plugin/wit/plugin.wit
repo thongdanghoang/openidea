@@ -1,4 +1,4 @@
-/// DanoIDEA plugin API, version 1.0. Once released, 1.x only adds (new
+/// OpenIDEA plugin API, version 1.0. Once released, 1.x only adds (new
 /// interfaces, new optional exports; plugins/README.md, "Evolving the plugin
 /// API"); a 2.0 keeps 1.0 running through an adapter in the host.
 ///

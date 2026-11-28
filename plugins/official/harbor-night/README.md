@@ -1,6 +1,6 @@
 # Harbor Night
 
-An DanoIDEA theme plugin, **Harbor Night**: a dark theme with slate surfaces, a
+An OpenIDEA theme plugin, **Harbor Night**: a dark theme with slate surfaces, a
 teal accent and a warm syntax palette. It is also where new themes start:
 `openidea-plugin new --template theme` copies its theme files, or copy this
 folder. Full documentation, the token reference and porting guides are in
@@ -29,14 +29,14 @@ A theme plugin is data only: no code, no WebAssembly, no build step.
    Comments (`//`, `/* */`) are allowed. Delete a line to keep the built-in value.
 
 Porting an IntelliJ theme? `pnpm theme:import-intellij <file.theme.json> [file.icls] --out <dir>`
-in the DanoIDEA repository generates a package in this layout.
+in the OpenIDEA repository generates a package in this layout.
 
 ## Package and install
 
 The folder is the package. To share it, publish the folder as a Git repository
 or a zip that users extract.
 
-1. In DanoIDEA open **Settings › Plugins**, click the gear menu and choose
+1. In OpenIDEA open **Settings › Plugins**, click the gear menu and choose
    **Install Plugin from Disk…** (or run the _Install Plugin from Disk…_
    action), then pick the folder that contains `plugin.toml`.
 2. Select the plugin in the _Installed_ tab and press **Apply** next to the theme.
@@ -51,5 +51,5 @@ JSON or values are reported in Settings › Plugins with the file and line.
 
 ## Licence
 
-Harbor Night is part of DanoIDEA (Apache-2.0). When you port
+Harbor Night is part of OpenIDEA (Apache-2.0). When you port
 someone else's theme, keep its licence and credit its authors.
